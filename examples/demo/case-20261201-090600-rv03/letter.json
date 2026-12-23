@@ -1,0 +1,30 @@
+{
+  "recommended": [
+    [
+      "Headache diary",
+      "the number of attacks each month"
+    ]
+  ],
+  "claims": [
+    {
+      "text": "The plan denied Drug Lambda because the plan says the drug is not medically necessary.",
+      "document_id": "rv03_denial_letter.txt",
+      "quote": "We cannot cover Drug Lambda because the plan says the drug is not medically necessary."
+    },
+    {
+      "text": "Drug Epsilon was tried for 12 weeks without fewer attacks.",
+      "document_id": "rv03_clinic_note.txt",
+      "quote": "Drug Epsilon was tried for 12 weeks without fewer attacks."
+    },
+    {
+      "text": "Drug Zeta was tried for 8 weeks and caused dizziness.",
+      "document_id": "rv03_clinic_note.txt",
+      "quote": "Drug Zeta was tried for 8 weeks and caused dizziness."
+    },
+    {
+      "text": "The plan's letter sets the last day to file the appeal.",
+      "document_id": "rv03_denial_letter.txt",
+      "quote": "Appeals must be filed by {deadline}."
+    }
+  ]
+}

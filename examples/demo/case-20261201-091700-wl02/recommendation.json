@@ -1,0 +1,43 @@
+{
+  "answer": "appeal",
+  "probability": 0.5038,
+  "facts": {
+    "age_range": "65+",
+    "requested_service": "Drug Chi",
+    "diagnosis": "chronic migraine",
+    "history": [],
+    "prior_treatments": [
+      "Drug Zeta-2 was tried for 6 weeks and helped."
+    ],
+    "plan_denial_reason": "a preferred drug was not tried first"
+  },
+  "start": -0.1288,
+  "points": [
+    [
+      "requested_service",
+      "Drug Chi",
+      0.0
+    ],
+    [
+      "diagnosis",
+      "chronic migraine",
+      0.03
+    ],
+    [
+      "prior_treatments",
+      "Drug Zeta-2 was tried for 6 weeks and helped.",
+      0.37
+    ],
+    [
+      "age_range",
+      "65+",
+      -0.26
+    ]
+  ],
+  "band": {
+    "cases": 93,
+    "from": 0.5,
+    "to": 0.6,
+    "won": 53
+  }
+}

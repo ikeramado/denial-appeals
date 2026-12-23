@@ -1,0 +1,43 @@
+{
+  "answer": "appeal",
+  "probability": 0.8723,
+  "facts": {
+    "age_range": "31 to 40",
+    "requested_service": "Drug Pi",
+    "diagnosis": "chronic hives",
+    "history": [],
+    "prior_treatments": [
+      "Drug Nu was tried for 12 weeks without relief."
+    ],
+    "plan_denial_reason": "the plan says the drug is not medically necessary"
+  },
+  "start": -0.1288,
+  "points": [
+    [
+      "requested_service",
+      "Drug Pi",
+      0.0
+    ],
+    [
+      "diagnosis",
+      "chronic hives",
+      0.16
+    ],
+    [
+      "prior_treatments",
+      "Drug Nu was tried for 12 weeks without relief.",
+      1.57
+    ],
+    [
+      "age_range",
+      "31 to 40",
+      0.32
+    ]
+  ],
+  "band": {
+    "cases": 365,
+    "from": 0.8,
+    "to": 0.9,
+    "won": 316
+  }
+}

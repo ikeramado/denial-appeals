@@ -1,0 +1,30 @@
+{today}
+
+To: Example Mutual Appeals Department
+
+Re: Appeal of the denial of Drug Tau
+Member: Nora Invented
+Claim or reference number: DEMO-3003
+
+Dear Appeals Reviewer,
+
+I am writing to ask you to reconsider the denial of Drug Tau for Nora Invented.
+
+The plan denied Drug Tau because two preferred drugs were not tried first. (Source: ap03_denial_letter.txt, "We cannot cover Drug Tau because two preferred drugs were not tried first.")
+
+Drug Pi was tried for 14 weeks without relief. (Source: ap03_clinic_note.txt, "Drug Pi was tried for 14 weeks without relief.")
+
+Drug Rho was tried for 6 weeks and caused a rash. (Source: ap03_clinic_note.txt, "Drug Rho was tried for 6 weeks and caused a rash.")
+
+The plan's letter sets the last day to file the appeal. (Source: ap03_denial_letter.txt, "Appeals must be filed by {deadline}.")
+
+Please review the enclosed documents and reconsider this decision.
+
+Sincerely,
+Dr Invented Sender
+Pharmacist
+Invented Example Clinic
+
+Notice: the clinical content of this draft needs a professional's review. It is not medical advice.
+
+INVENTED EXAMPLE. Not a real patient, plan or letter.

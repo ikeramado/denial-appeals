@@ -1,0 +1,5 @@
+INVENTED EXAMPLE. Not a real patient, clinic or note.
+
+Clinic note
+The patient has chronic back pain.
+Drug Zeta-2 was tried for 6 weeks and helped.

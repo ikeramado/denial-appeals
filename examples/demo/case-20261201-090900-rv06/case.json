@@ -1,0 +1,9 @@
+{
+  "member_name": "Ivan Invented",
+  "plan_name": "Sample Care Plan",
+  "claim_number": "DEMO-2006",
+  "service": "Drug Xi",
+  "age_range": "41 to 50",
+  "note": "INVENTED EXAMPLE. Not a real patient, plan or claim.",
+  "created": "2026-12-01T09:00:00.000000+00:00"
+}

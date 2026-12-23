@@ -1,0 +1,6 @@
+INVENTED EXAMPLE. Not a real patient, clinic or note.
+
+Clinic note
+The patient has psoriatic arthritis.
+Drug Pi was tried for 14 weeks without relief.
+Drug Rho was tried for 6 weeks and caused a rash.

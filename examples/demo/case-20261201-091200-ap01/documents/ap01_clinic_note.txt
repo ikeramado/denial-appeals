@@ -1,0 +1,5 @@
+INVENTED EXAMPLE. Not a real patient, clinic or note.
+
+Clinic note
+The patient has plaque psoriasis.
+Drug Xi was tried for 12 weeks without relief.

@@ -1,0 +1,7 @@
+INVENTED EXAMPLE. Not a real patient, plan or letter.
+
+Sample Care Plan
+Notice of denial, claim DEMO-2006
+
+We cannot cover Drug Xi because the prior authorization form was incomplete.
+Appeals must be filed by {deadline}.

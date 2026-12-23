@@ -1,0 +1,43 @@
+{
+  "answer": "appeal",
+  "probability": 0.792,
+  "facts": {
+    "age_range": "21 to 30",
+    "requested_service": "Drug Mu",
+    "diagnosis": "severe eczema",
+    "history": [],
+    "prior_treatments": [
+      "Drug Eta was tried for 14 weeks without clearing the skin."
+    ],
+    "plan_denial_reason": "a cheaper drug was not tried first"
+  },
+  "start": -0.1288,
+  "points": [
+    [
+      "requested_service",
+      "Drug Mu",
+      0.0
+    ],
+    [
+      "diagnosis",
+      "severe eczema",
+      0.5
+    ],
+    [
+      "prior_treatments",
+      "Drug Eta was tried for 14 weeks without clearing the skin.",
+      0.93
+    ],
+    [
+      "age_range",
+      "21 to 30",
+      0.04
+    ]
+  ],
+  "band": {
+    "cases": 198,
+    "from": 0.7,
+    "to": 0.8,
+    "won": 152
+  }
+}

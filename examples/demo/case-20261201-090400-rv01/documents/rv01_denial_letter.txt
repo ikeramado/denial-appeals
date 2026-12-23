@@ -1,0 +1,7 @@
+INVENTED EXAMPLE. Not a real patient, plan or letter.
+
+Invented Health Plan
+Notice of denial, claim DEMO-2001
+
+We cannot cover Drug Iota because two preferred drugs were not tried first.
+Appeals must be filed by {deadline}.

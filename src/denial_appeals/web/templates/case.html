@@ -1,0 +1,115 @@
+{% extends "base.html" %}
+{% block title %}{{ case.member_name or "Case" }}{% endblock %}
+{% block body %}
+{% macro correct_details() %}<details{% if item and item.state == "needs_person" %} open{% endif %}><summary>Correct the details</summary>
+{% set v = values or {} %}
+{% set age = v.get('age_range', case.age_range) %}
+<form method="post" action="/cases/{{ case.id }}/fields">
+<p><label>Member name <input name="member_name" value="{{ v.get('member_name', case.member_name) }}"></label></p>
+<p><label>Plan name <input name="plan_name" value="{{ v.get('plan_name', case.plan_name) }}"></label></p>
+<p><label>Claim number <input name="claim_number" value="{{ v.get('claim_number', case.claim_number) }}"></label></p>
+<p><label>Service <input name="service" value="{{ v.get('service', case.service) }}"></label></p>
+<p><label>Age range <select name="age_range">
+<option value=""{% if not age %} selected{% endif %}></option>
+{% for a in age_ranges %}<option value="{{ a }}"{% if age == a %} selected{% endif %}>{{ a }}</option>{% endfor %}
+</select></label></p>
+<p>{% if not demo %}<button type="submit">Save details</button>{% endif %}
+{% if item and item.state == "needs_person" and not demo %}<input type="hidden" name="state" value="{{ item.state }}"><button type="submit" class="main" formaction="/cases/{{ case.id }}/prepare">Prepare</button>{% endif %}</p>
+</form>
+</details>{% endmacro %}
+<div class="who">
+<h1>{{ case.member_name or "Member not known yet" }}</h1>
+<p>{{ case.service or "Service not known yet" }}, denied by {{ case.plan_name or "a plan not known yet" }}. Claim {{ case.claim_number or "number not known yet" }}.</p>
+{% if item %}<p class="due{% if item.deadline and item.deadline < today %} late{% endif %}">{% if item.deadline %}Appeal by <strong><time datetime="{{ item.deadline.isoformat() }}">{{ long_date(item.deadline) }}</time></strong><br>{{ days_left(item.deadline, today) }}{% if facts.deadline_quote %}<br><span class="small">The letter says &ldquo;{{ facts.deadline_quote }}&rdquo;</span>{% endif %}{% else %}<strong>No deadline found</strong><br>Look for it in the plan's letter{% endif %}</p>{% endif %}
+</div>
+{% if error %}<p class="error" role="alert">{{ error }}</p>{% endif %}
+{% if message %}<p class="notice" role="status">{{ message }}</p>{% endif %}
+{% if not key_set %}<p class="notice">No API key is set. Set it in <a href="/settings">Settings</a> before you add documents or ask for anything.</p>{% endif %}
+{% if item and item.note %}<p class="notice">{{ item.note }}</p>{% endif %}
+{% if missing %}<p class="error" role="alert">The letter was not written. These documents are missing:</p>
+<ul>{% for doc, why in missing %}<li>{{ doc }} (needed for: {{ why }})</li>{% endfor %}</ul>{% endif %}
+{% if log_error %}<p class="error" role="alert">The approval log cannot be read: {{ log_error }}</p>{% endif %}
+{% if letter is not none %}
+{% set said = blocks | selectattr("status") | list %}{% set good = said | selectattr("status", "equalto", "supported") | list %}
+{% if said %}<p class="tally">{% if said | length == good | length %}Every statement quotes words that are in the case's documents. Whether the words prove the point is for you to judge.{% else %}<strong class="wrong">{{ said | length - good | length }} of {{ said | length }} statements need a look before you approve.</strong> They are marked in red.{% endif %}</p>{% endif %}
+<section id="letter" aria-label="Letter and its evidence">
+{% for b in blocks %}<div class="row{% if b.status %} said{% endif %}">
+<p>{{ b.text }}{% if b.cite %} <span class="cite">{{ b.cite }}</span>{% endif %}</p>
+{% if b.status == "no_source" %}<aside class="wrong"><strong>Nothing supports this.</strong> It cites no document. Add a source or take it out.</aside>
+{% elif b.status == "not_found" %}<aside class="wrong"><strong>The quote is not in the document.</strong> {{ b.title }} does not say this. Correct it or take it out.</aside>
+{% elif b.status %}<aside>{% if b.status == "changed" %}<strong class="wrong">Edited by hand.</strong> Check that this still supports it.<br>{% endif %}<cite>{{ b.title }}</cite>
+<blockquote>{% for x in b.before %}{{ x }}<br>{% endfor %}{{ b.line[0] }}<mark>{{ b.line[1] }}</mark>{{ b.line[2] }}{% for x in b.after %}<br>{{ x }}{% endfor %}</blockquote></aside>{% endif %}
+</div>
+{% endfor %}
+<div class="row sign">
+<div><p>Status: <strong>{% if ready %}Approved and ready{% elif letter_status %}Draft{% else %}Unknown{% endif %}</strong></p>
+{% if ready %}<p><a href="/cases/{{ case.id }}/letter.txt">Download the letter</a> or <a href="/cases/{{ case.id }}/letter/print">print it</a>.</p>
+{% else %}<form method="post" action="/cases/{{ case.id }}/letter/approve">
+<input type="hidden" name="sha256" value="{{ letter_sha }}">
+<p><label class="tick"><input type="checkbox" name="confirm" value="yes"> I have read this exact letter and I approve it</label></p>
+<p class="line"><label>Your name <input type="text" name="by" maxlength="200" required></label> <button type="submit" class="main">Approve</button></p>
+</form>{% endif %}</div>
+<aside>Approving sends nothing. You download or print the letter and send it yourself.</aside>
+</div>
+</section>
+{% endif %}
+<section id="recommendation">
+<h2>{% if recommendation %}<strong>{{ words.get(recommendation.answer, recommendation.answer) }}</strong>{% if recommendation.probability is not none %}, probability {{ (recommendation.probability * 100) | round | int }}%{% endif %}.{% else %}No recommendation yet.{% endif %}</h2>
+{% if recommendation %}
+{% if recommendation.band and recommendation.band.cases %}<p id="band">Of {{ recommendation.band.cases }} real cases the formula scored from {{ (recommendation.band.from * 100) | round | int }}% to {{ (recommendation.band.to * 100) | round | int }}%, {{ recommendation.band.won }} were won.</p>{% endif %}
+{% if recommendation.prior_source %}<p>Starting rate: {{ recommendation.prior_source }}</p>{% endif %}
+<p class="small">{{ measured_on }}</p>
+{% if recommendation.points %}<details><summary>How the probability is worked out</summary>
+<table id="points">
+<thead><tr><th>Fact</th><th>Points</th></tr></thead>
+<tbody>
+<tr><td>Every case starts at</td><td>{{ "%+.2f" | format(recommendation.start) }}</td></tr>
+{% for fact, text, points in recommendation.points %}<tr><td>{{ labels.get(fact, fact) }}: {{ text }}</td><td>{{ "%+.2f" | format(points) }}</td></tr>
+{% endfor %}</tbody>
+</table>
+<p class="small">probability = 1 / (1 + e<sup>&minus;total</sup>)</p>
+</details>{% endif %}
+<details><summary>Facts it used</summary>
+<ul>
+{% for key, label in labels.items() %}{% set value = recommendation.facts.get(key) %}
+<li>{{ label }}: {% if value is string %}{{ value }}{% elif value %}{{ value | join('; ') }}{% else %}none found{% endif %}</li>
+{% endfor %}
+</ul></details>{% endif %}
+</section>
+{% if recommended %}<section id="stronger">
+<h2>Documents that would make the appeal stronger</h2>
+<ul>{% for doc, why in recommended %}<li>{{ doc }} (would help with: {{ why }})</li>{% endfor %}</ul>
+</section>{% endif %}
+<section id="documents">
+<h2>Documents</h2>
+{% for d in documents %}<details><summary>{{ doc_title(d) }}</summary>{% if d in texts %}<pre class="doc-text">{{ texts[d] }}</pre>{% else %}<p>No text was kept for this document.</p>{% endif %}</details>
+{% else %}<p>No documents yet.</p>{% endfor %}
+</section>
+<section id="work">
+<h2>Change something</h2>
+{% if item and item.state == "needs_person" %}{{ correct_details() }}{% endif %}
+{% if letter is not none %}<details><summary>Edit the letter</summary>
+<form method="post" action="/cases/{{ case.id }}/letter/edit">
+<p><textarea name="text" rows="30" cols="80" aria-label="The letter">
+{{ letter }}</textarea></p>
+<p><button type="submit">Save edits</button></p></form></details>{% endif %}
+<details{% if letter is none %} open{% endif %}><summary>{% if letter is none %}Ask the agent{% else %}Ask the agent again{% endif %}</summary>
+<form method="post" action="/cases/{{ case.id }}/letter">{% if item %}<input type="hidden" name="state" value="{{ item.state }}">{% endif %}
+<p><button type="submit">{% if letter is not none %}Write the letter again{% else %}Write the letter{% endif %}</button></p></form>
+<form method="post" action="/cases/{{ case.id }}/recommendation"><p><button type="submit">{% if recommendation %}Ask again for a recommendation{% else %}Ask for a recommendation{% endif %}</button></p></form></details>
+{% if not demo %}<details><summary>Add documents</summary>
+<p class="notice">Documents you add are sent to the Anthropic API to be read. Do not add real patient information unless your organization has its own agreement with Anthropic that covers it (a business associate agreement).</p>
+<form method="post" action="/cases/{{ case.id }}/documents" enctype="multipart/form-data">
+<p><label>Files <input type="file" name="file" multiple required></label></p>
+<p><button type="submit">Add documents</button></p>
+</form>
+</details>{% endif %}
+
+{% if not (item and item.state == "needs_person") %}{{ correct_details() }}{% endif %}
+{% if item and item.state != "approved" %}<details><summary>{% if item.state == "closed" %}Reopen{% else %}Close without appealing{% endif %}</summary>
+{% if item.state == "closed" %}<form method="post" action="/cases/{{ case.id }}/reopen"><input type="hidden" name="state" value="{{ item.state }}"><p><button type="submit">Reopen</button></p></form>
+{% else %}<form method="post" action="/cases/{{ case.id }}/close"><input type="hidden" name="state" value="{{ item.state }}"><p><label>Reason for closing <input type="text" name="reason" maxlength="1000" required></label></p><p><button type="submit">Close</button></p></form>{% endif %}</details>{% endif %}
+</section>
+{% if item %}<p class="small end">{{ state_words[item.state] }}. Amount {{ money(item.amount_cents) }}. Cost so far {{ cost_text(item.cost_usd) }}. Case {{ case.id }}.</p>{% endif %}
+{% if next_id %}<p class="next"><a href="/cases/{{ next_id }}">Next to review</a></p>{% endif %}
+{% endblock %}

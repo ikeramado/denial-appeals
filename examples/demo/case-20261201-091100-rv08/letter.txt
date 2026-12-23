@@ -1,0 +1,26 @@
+{today}
+
+To: Example Mutual Appeals Department
+
+Re: Appeal of the denial of Drug Pi
+Member: Kai Invented
+Claim or reference number: DEMO-2008
+
+Dear Appeals Reviewer,
+
+I am writing to ask you to reconsider the denial of Drug Pi for Kai Invented.
+
+The plan denied Drug Pi because the plan says the drug is not medically necessary. (Source: rv08_denial_letter.txt, "We cannot cover Drug Pi because the plan says the drug is not medically necessary.")
+
+Drug Nu was tried for 12 weeks without relief. (Source: rv08_clinic_note.txt, "Drug Nu was tried for 12 weeks without relief.")
+
+Please review the enclosed documents and reconsider this decision.
+
+Sincerely,
+Dr Invented Sender
+Pharmacist
+Invented Example Clinic
+
+Notice: the clinical content of this draft needs a professional's review. It is not medical advice.
+
+INVENTED EXAMPLE. Not a real patient, plan or letter.

@@ -1,0 +1,9 @@
+{
+  "member_name": "Otto Invented",
+  "plan_name": "Invented Health Plan",
+  "claim_number": "DEMO-4001",
+  "service": "Drug Upsilon",
+  "age_range": "31 to 40",
+  "note": "INVENTED EXAMPLE. Not a real patient, plan or claim.",
+  "created": "2026-12-01T09:00:00.000000+00:00"
+}

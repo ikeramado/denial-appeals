@@ -1,0 +1,9 @@
+data/
+denial-appeals-data/
+.git
+.venv
+.env
+.env.*
+__pycache__/
+.pytest_cache/
+.ruff_cache/

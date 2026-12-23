@@ -1,0 +1,1 @@
+"""Reading a denial letter."""

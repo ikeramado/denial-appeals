@@ -1,0 +1,28 @@
+{today}
+
+To: Sample Care Plan Appeals Department
+
+Re: Appeal of the denial of Drug Sigma
+Member: Milo Invented
+Claim or reference number: DEMO-3002
+
+Dear Appeals Reviewer,
+
+I am writing to ask you to reconsider the denial of Drug Sigma for Milo Invented.
+
+The plan denied Drug Sigma because the plan says the drug is not medically necessary. (Source: ap02_denial_letter.txt, "We cannot cover Drug Sigma because the plan says the drug is not medically necessary.")
+
+Drug Omicron was tried for 10 weeks and caused tremor. (Source: ap02_clinic_note.txt, "Drug Omicron was tried for 10 weeks and caused tremor.")
+
+The plan's letter sets the last day to file the appeal. (Source: ap02_denial_letter.txt, "Appeals must be filed by {deadline}.")
+
+Please review the enclosed documents and reconsider this decision.
+
+Sincerely,
+Dr Invented Sender
+Pharmacist
+Invented Example Clinic
+
+Notice: the clinical content of this draft needs a professional's review. It is not medical advice.
+
+INVENTED EXAMPLE. Not a real patient, plan or letter.

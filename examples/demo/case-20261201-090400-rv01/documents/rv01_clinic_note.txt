@@ -1,0 +1,6 @@
+INVENTED EXAMPLE. Not a real patient, clinic or note.
+
+Clinic note
+The patient has rheumatoid arthritis.
+Drug Alpha was tried for 16 weeks without relief.
+Drug Beta was tried for 12 weeks and caused liver warnings.

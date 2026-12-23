@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Refused claims, answered with proof</title>
+<meta name="description" content="A working sample: refused claims in one queue, each with an answer drafted from the records and approved by a person. Built for denied medical claims.">
+<style>
+/* A paper claim form is printed in red ink and filled in by typewriter; a person signs it in blue. */
+@font-face { font-family: "Archivo"; font-weight: 100 900; font-stretch: 62% 125%; font-display: swap;
+  src: url("fonts/archivo.woff2") format("woff2"); }
+@font-face { font-family: "Typed"; font-display: swap;
+  src: url("fonts/courier-prime.woff2") format("woff2"); }
+:root { color-scheme: light; --red: #cf2a1e; --deep: #a31c12; --tint: #fbe4df; --ink: #1a1413; --pen: #1b3fc4; }
+* { box-sizing: border-box; min-width: 0; }
+body { margin: 0; background: #fff; color: var(--ink); font: 1.125rem/1.5 "Archivo", Arial, sans-serif; overflow-x: clip; }
+.in { max-width: 78rem; margin: 0 auto; padding: 0 max(4vw, 1.25rem); }
+h1, h2, .big { font-stretch: 72%; font-weight: 800; line-height: 1; letter-spacing: -0.01em; margin: 0; text-wrap: balance; }
+h1 { font-size: clamp(2.9rem, 7vw, 5.6rem); line-height: 0.95; }
+h2 { font-size: clamp(2.2rem, 4.6vw, 3.6rem); }
+p { margin: 0; max-width: 36rem; text-wrap: pretty; }
+.typed { font-family: "Typed", "Courier New", monospace; }
+
+.hero { background: var(--red); color: #fff; overflow: hidden; }
+.hero .in { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 3rem; align-items: center; }
+.hero p { font-size: 1.3rem; line-height: 1.4; margin-top: 1.75rem; }
+.hero .note { font-size: 1rem; margin-top: 2rem; padding-top: 1rem; border-top: 1px solid #fff; }
+.hero .text { padding: 4.5rem 0; }
+.hero svg { display: block; width: 100%; height: auto; margin: 2rem 0 -5rem; }
+
+.problem { padding: 6rem 0; }
+.problem .words { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 2rem 4rem; align-items: end; }
+.bar { display: grid; grid-template-columns: 52.5fr 47.5fr; margin-top: 3.5rem; }
+.bar div { padding: 1.25rem 1.25rem 1.5rem; border: 2px solid var(--red); min-height: 9rem; }
+.bar div:first-child { background: var(--red); color: #fff; }
+.bar .big { display: block; font-size: clamp(2rem, 6vw, 4.5rem); }
+.under { font-size: 1rem; margin-top: 0.75rem; }
+
+/* the form */
+.form { background: var(--tint); padding: 6rem 0; }
+.boxes { list-style: none; margin: 3rem 0 0; padding: 0; background: #fff; border: 2px solid var(--red);
+  display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); }
+.boxes li { grid-column: span 2; padding: 1rem 1.25rem 1.5rem; border: 1px solid var(--red); display: flex; flex-direction: column; }
+.boxes li.wide { grid-column: span 3; }
+.boxes h3 { color: var(--red); font-size: 1.05rem; line-height: 1.25; font-weight: 700; margin: 0 0 1.25rem; }
+.boxes .typed { font-size: 1.12rem; line-height: 1.45; margin: 0 0 1.25rem; }
+.boxes p:last-child { margin-top: auto; font-size: 1rem; }
+.sum { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 1rem; }
+.sum span:nth-child(even) { text-align: right; }
+.sum .total { border-top: 1px solid var(--ink); }
+.proof { text-decoration: underline; text-decoration-color: var(--pen); text-decoration-thickness: 2px; text-underline-offset: 0.2em; }
+.boxes svg { display: block; width: 13rem; max-width: 100%; height: auto; margin-bottom: 0.75rem; }
+
+.screens { padding: 6rem 0; }
+.shot { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 3fr); gap: 1.5rem 2.5rem; align-items: start; }
+.shot + .shot { margin-top: 5rem; }
+.shot h2 { font-size: clamp(1.9rem, 3vw, 2.6rem); margin-bottom: 1rem; }
+.shot a { display: block; background: var(--red); padding: clamp(0.6rem, 2vw, 1.75rem); }
+.shot span { display: block; overflow: hidden; }
+/* the photo's own side margins are cut off, so its words are larger */
+.shot img { display: block; width: 117%; max-width: none; height: auto; margin-left: -8.5%; }
+
+.lines { background: var(--ink); color: #fff; padding: 6rem 0; }
+.lines h2 + p { margin-top: 1.25rem; }
+table { width: 100%; border-collapse: collapse; margin: 3rem 0 2rem; }
+th, td { text-align: left; vertical-align: top; padding: 1.1rem 1.5rem 1.1rem 0; border-top: 1px solid #ffffff66; font-weight: 400; }
+thead th { border: 0; padding-bottom: 0.5rem; font-size: 1rem; color: #ffb3a8; }
+tbody th { font-stretch: 78%; font-weight: 700; font-size: 1.45rem; line-height: 1.15; width: 34%; }
+
+.measured { padding: 6rem 0; }
+.figures { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2.5rem; margin: 3rem 0; }
+.figures .big { display: block; font-size: clamp(4rem, 10vw, 7.5rem); color: var(--red); line-height: 0.9; margin-bottom: 0.75rem; }
+.limits { border: 2px solid var(--red); padding: 1.25rem 1.5rem 1.5rem; }
+.limits h3 { color: var(--red); margin: 0 0 0.5rem; font-size: 1.05rem; }
+.limits p { max-width: 58rem; }
+
+.end { background: var(--red); color: #fff; padding: 5rem 0; }
+.end .in { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 2rem 4rem; }
+.end p + p { margin-top: 1rem; }
+a:focus-visible { outline: 3px solid var(--pen); outline-offset: 3px; }
+
+@media (max-width: 56rem) {
+  .hero .in, .problem .words, .shot, .end .in { grid-template-columns: minmax(0, 1fr); }
+  .hero .in { gap: 0; } .hero .text { padding: 3rem 0 0; } .hero svg { max-width: 34rem; margin: 1.5rem auto -3rem; }
+  .problem, .form, .screens, .lines, .measured { padding: 4rem 0; }
+  .boxes { grid-template-columns: minmax(0, 1fr); } .boxes li, .boxes li.wide { grid-column: auto; }
+  .figures { grid-template-columns: minmax(0, 1fr); }
+  thead { display: none; } tr { display: block; padding: 1.1rem 0; border-top: 1px solid #ffffff66; }
+  tbody th, td { display: block; width: auto; border: 0; padding: 0 0 0.3rem; }
+  .bar div { padding: 0.9rem; font-size: 1rem; }
+}
+</style></head>
+<body>
+<header class="hero"><div class="in">
+<div class="text">
+<h1>Refused claims, answered with proof before the deadline</h1>
+<p>Someone has to gather the proof, decide whether to fight, and write the answer. This app does the
+gathering and the writing. A person reads it and approves.</p>
+<p class="note">A working sample, built for one of the harder cases: medical claims that a health plan
+refuses to pay. Patients, amounts and costs shown are invented. It is not in use at a clinic.</p>
+</div>
+<svg viewBox="0 0 640 720" role="img" aria-label="A claim form stamped Denied, and over it the answer: a statement, the line of the clinic note that proves it, and a signature">
+<g transform="rotate(-4 260 320)">
+<path d="M44 44h470v640H44z" fill="#a31c12"/><path d="M30 28h470v640H30z" fill="#fff"/>
+<path d="M30 28h470v50H30z" fill="#fbe4df"/>
+<g fill="none" stroke="#cf2a1e" stroke-width="1.5"><path d="M50 78h430v560H50zM50 142h430M50 206h430M50 270h430M300 78v64M300 206v64M50 390h430M50 430h430M50 470h430M50 510h430M50 550h430M50 590h430M140 390v248M390 390v248"/></g>
+<g fill="#cf2a1e" font-family="Archivo, Arial, sans-serif" font-size="13"><text x="50" y="61" font-size="21" font-weight="800">Claim for payment</text>
+<text x="58" y="96">1. Patient</text><text x="308" y="96">2. Claim number</text><text x="58" y="160">3. Diagnosis</text><text x="58" y="224">4. Requested service</text><text x="308" y="224">5. Amount</text></g>
+<g fill="#1a1413" font-family="Typed, Courier New, monospace" font-size="21"><text x="60" y="128">DANA INVENTED</text><text x="310" y="128">DEMO-2001</text><text x="60" y="192">RHEUMATOID ARTHRITIS</text><text x="60" y="256">DRUG IOTA</text><text x="310" y="256">$18,500.00</text></g>
+<g transform="rotate(-7 180 330)" fill="none" stroke="#cf2a1e"><path d="M58 288h250v82H58z" stroke-width="7"/><text x="183" y="354" text-anchor="middle" fill="#cf2a1e" stroke="none" font-family="Archivo, Arial, sans-serif" font-size="70" font-weight="900" textLength="222" lengthAdjust="spacingAndGlyphs">DENIED</text></g>
+</g>
+<g transform="rotate(3 430 540)">
+<path d="M232 384h400v360H232z" fill="#a31c12"/><path d="M220 370h400v360H220z" fill="#fff"/>
+<g fill="#1a1413" font-family="Archivo, Arial, sans-serif"><text x="246" y="412" font-size="21" font-weight="700">Appeal of the denial of Drug Iota</text>
+<text x="246" y="456" font-size="20">Drug Alpha was tried for 16 weeks</text><text x="246" y="482" font-size="20">without relief.</text></g>
+<path d="M262 498v42h30" fill="none" stroke="#1b3fc4" stroke-width="2.5"/>
+<path d="M300 506h296v72H300z" fill="#fbe4df"/><text x="314" y="530" font-family="Archivo, Arial, sans-serif" font-size="15" font-weight="700" fill="#1a1413">Clinic note</text>
+<text x="314" y="556" font-family="Typed, Courier New, monospace" font-size="18" fill="#1a1413">tried for 16 weeks</text><path d="M314 563h196" stroke="#1b3fc4" stroke-width="2.5"/>
+<path d="M250 636c14-34 28-46 32-36 5 13-26 48-14 46 14-3 24-34 34-34 8 0-6 26 4 26 11 0 16-24 26-24 8 0-4 22 6 22 12 0 20-40 34-52 8-6 8 6 0 18-10 16-18 34-6 34 16 0 34-26 58-24 20 2 6 18 40 6" fill="none" stroke="#1b3fc4" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M246 656h260" stroke="#1a1413"/><text x="246" y="678" font-family="Archivo, Arial, sans-serif" font-size="16" fill="#1a1413">Read and approved by a person</text>
+</g></svg>
+</div></header>
+
+<main>
+<section class="problem"><div class="in">
+<div class="words"><h2>Money is refused, and a deadline starts</h2>
+<p>The proof is spread over several systems, not every case is worth the work, and someone will check the
+answer. When nobody has the time, no answer is sent and the money is gone.</p></div>
+<div class="bar"><div><span class="big">22,445</span>decided against the health plan</div>
+<div><span class="big">20,304</span>decided for the plan</div></div>
+<p class="under">Every case decided by California's Independent Medical Review, as of the June 2026 data,
+checked in December 2026: 42,749.</p>
+</div></section>
+
+<section class="form"><div class="in">
+<h2>How a claim gets its answer</h2>
+<ol class="boxes">
+<li><h3>1. The denial arrives by itself</h3><div class="typed">DANA INVENTED<br>DRUG IOTA<br>$18,500.00<br>APPEAL BY 12/24/2026</div>
+<p>The app reads the payer's payment files (X12 835) and the denial letters, scanned or not.</p></li>
+<li><h3>2. It finds the notes</h3><div class="typed">Drug Alpha was tried for 16 weeks without relief.</div>
+<p>It asks the clinic's record system for that patient (FHIR R4).</p></li>
+<li><h3>3. It works out the chance of winning</h3><div class="typed sum"><span>Start</span><span>-0.13</span><span>Diagnosis</span><span>-0.62</span><span>Drug Alpha failed</span><span>+1.57</span><span>Drug Beta failed</span><span>+0.57</span><span>Age 31 to 40</span><span>+0.32</span><span class="total">Chance</span><span class="total">85%</span></div>
+<p>A fixed formula, not a guess by the AI. When the chance is low, a person decides.</p></li>
+<li class="wide"><h3>4. It drafts the letter, with the proof</h3><div class="typed">Drug Beta caused liver warnings.<br><span class="proof">"Drug Beta was tried for 12 weeks and caused liver warnings."</span></div>
+<p>Beside each statement is the sentence of the record that supports it. A quote that is not in the
+documents is refused.</p></li>
+<li class="wide"><h3>5. A person approves the exact text</h3>
+<svg viewBox="0 0 220 70" aria-hidden="true"><path d="M8 52c12-32 26-44 30-34 5 13-24 46-12 44 14-3 22-32 32-32 8 0-6 24 4 24 11 0 15-22 25-22 8 0-4 20 6 20 12 0 19-38 32-48 8-6 8 6 0 17-10 15-17 31-5 31 15 0 32-24 55-22 19 2 6 16 36 5" fill="none" stroke="#1b3fc4" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<p>If one word changes, it is approved again. The app never sends anything.</p></li>
+</ol></div></section>
+
+<section class="screens"><div class="in">
+<div class="shot"><div><h2>What is due first comes first</h2><p>The queue staff open in the morning: the deadline, the amount
+and the chance of each case.</p></div>
+<a href="images/queue.png"><span><img src="images/queue.png" alt="The work queue: denied claims grouped by how soon each appeal is due"></span></a></div>
+<div class="shot"><div><h2>Each statement beside its proof</h2><p>The person checks the letter against the words it rests on,
+without opening the record.</p></div>
+<a href="images/letter.png"><span><img src="images/letter.png" alt="An appeal letter, with the supporting sentence of the record beside each statement"></span></a></div>
+</div></section>
+
+<section class="lines"><div class="in">
+<h2>Where else this fits</h2>
+<p>The same steps fit other refused or disputed money. None of these is built here.</p>
+<table><thead><tr><th>Who</th><th>What is refused</th><th>The proof</th></tr></thead><tbody>
+<tr><th scope="row">Online stores</th><td>Card payments the buyer disputes</td><td>The order, the delivery and the messages</td></tr>
+<tr><th scope="row">Suppliers of large retailers</th><td>Shortages and fines taken off invoices</td><td>The purchase order and the signed delivery</td></tr>
+<tr><th scope="row">Shippers and freight brokers</th><td>Loss and damage claims</td><td>The bill of lading, the photos and the receipt</td></tr>
+<tr><th scope="row">Roofing and restoration</th><td>Work the insurer left out or underpaid</td><td>The photos, the measurements and the estimate</td></tr>
+</tbody></table>
+<p>What changes is where the documents come from, the rules of whoever refuses, and the formula, which has
+to learn from past cases of that kind. The rest stays.</p>
+</div></section>
+
+<section class="measured"><div class="in">
+<h2>What was measured</h2>
+<div class="figures">
+<div><span class="big">78%</span><p>right on 626 real decisions of 2023, kept apart and measured once. Saying
+&ldquo;won&rdquo; every time is right in 75%.</p></div>
+<div><span class="big">96%</span><p>were won among the 236 cases it gave a chance of 90% or more.</p></div>
+<div><span class="big">4&cent;</span><p>of AI use, about, to prepare one case, with short invented documents.</p></div></div>
+<div class="limits"><h3>What was not</h3><p>Those decisions reached California's external review. The formula has
+not been measured on a clinic's own documents, and no outcome is promised.</p></div>
+</div></section>
+</main>
+
+<footer class="end"><div class="in"><h2>Built to be installed</h2><div>
+<p>It runs on the business's own computer with Docker. It keeps a daily spending limit, records who
+approved each letter, and has more than 1,000 automated tests.</p>
+<p>To do the drafting, the documents are sent to the Claude API. Before real patient data is used, a
+clinic needs an agreement with Anthropic that covers it.</p></div></div></footer>
+</body></html>

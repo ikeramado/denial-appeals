@@ -1,0 +1,7 @@
+INVENTED EXAMPLE. Not a real patient, plan or letter.
+
+Example Mutual
+Notice of denial, claim DEMO-2002
+
+We cannot cover Drug Kappa because step therapy was not completed.
+Appeals must be filed by {deadline}.

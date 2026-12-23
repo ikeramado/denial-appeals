@@ -1,0 +1,20 @@
+{
+  "recommended": [],
+  "claims": [
+    {
+      "text": "The plan denied Drug Sigma because the plan says the drug is not medically necessary.",
+      "document_id": "ap02_denial_letter.txt",
+      "quote": "We cannot cover Drug Sigma because the plan says the drug is not medically necessary."
+    },
+    {
+      "text": "Drug Omicron was tried for 10 weeks and caused tremor.",
+      "document_id": "ap02_clinic_note.txt",
+      "quote": "Drug Omicron was tried for 10 weeks and caused tremor."
+    },
+    {
+      "text": "The plan's letter sets the last day to file the appeal.",
+      "document_id": "ap02_denial_letter.txt",
+      "quote": "Appeals must be filed by {deadline}."
+    }
+  ]
+}

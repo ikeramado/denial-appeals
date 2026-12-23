@@ -1,0 +1,5 @@
+INVENTED EXAMPLE. Not a real patient, clinic or note.
+
+Clinic note
+The patient has ulcerative colitis.
+Drug Kappa was tried for 12 weeks without relief.

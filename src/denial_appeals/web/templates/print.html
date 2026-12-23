@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Appeal letter, case {{ case.id }}</title>
+<style>
+pre { white-space: pre-wrap; font: inherit; font-family: serif; max-width: 40em; margin: 2em auto; }
+@media print { .noprint { display: none; } }
+</style></head>
+<body>
+{% if demo %}<p class="notice" role="note">{{ demo_banner }}</p>
+{% endif %}
+<p class="noprint"><a href="/cases/{{ case.id }}">Back to the case</a> · <button type="button" onclick="window.print()">Print</button></p>
+<pre>{{ letter }}</pre>
+</body></html>

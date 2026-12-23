@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block body %}
+<h1>Settings</h1>
+{% if error %}<p class="error" role="alert">{{ error }}</p>{% endif %}
+{% if last4 %}<p>API key set, ending in {{ last4 }}.</p>{% else %}<p>No API key set.</p>{% endif %}
+{% if key_problem() == "key" %}<p class="error" role="alert">The Claude API refused the API key: it is wrong, has ended or may not be used here. Save a new one below. Nothing is prepared until then, and no item is lost.</p>
+{% elif key_problem() == "credit" %}<p class="error" role="alert">The Anthropic account of the API key has no credit left. Add credit at Anthropic: preparing goes on by itself within a few minutes, and no item is lost.</p>{% endif %}
+<form method="post" action="/settings">
+<p><label>Anthropic API key <input type="password" name="api_key" autocomplete="off" required></label></p>
+<p><button type="submit">Save key</button></p>
+</form>
+<h2>The queue</h2>
+{% set q = queue_now() %}
+<form method="post" action="/settings/queue">
+<p><label>Record system address <input type="text" name="ehr_url" value="{{ q.ehr_url }}" maxlength="500"></label></p>
+<p>Record system token: {% if q.token_set %}set{% else %}not set{% endif %}. Leave the box empty to keep it.</p>
+<p><label>Token <input type="password" name="ehr_token" autocomplete="off"></label></p>
+<p><label>Daily limit for model calls, in dollars <input type="text" name="daily_limit_usd" value="{{ q.daily_limit_usd }}" required></label></p>
+<p><button type="submit">Save queue settings</button></p>
+</form>
+<h2>Who signs the letters</h2>
+<form method="post" action="/settings/signer">
+<p><label>Your name <input type="text" name="sender_name" value="{{ sender.sender_name or '' }}" maxlength="200" required></label></p>
+<p><label>Your role <input type="text" name="sender_role" value="{{ sender.sender_role or '' }}" maxlength="200" required></label></p>
+<p><label>Clinic <input type="text" name="clinic_name" value="{{ sender.clinic_name or '' }}" maxlength="200" required></label></p>
+<p><button type="submit">Save sender</button></p>
+</form>
+{% endblock %}

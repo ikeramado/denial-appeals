@@ -1,0 +1,49 @@
+{
+  "answer": "appeal",
+  "probability": 0.8341,
+  "facts": {
+    "age_range": "65+",
+    "requested_service": "Drug Nu",
+    "diagnosis": "multiple sclerosis",
+    "history": [],
+    "prior_treatments": [
+      "Drug Theta was tried for 20 weeks and a new lesion appeared.",
+      "Drug Iota was tried for 9 weeks and caused a rash."
+    ],
+    "plan_denial_reason": "the drug is on the plan's excluded list"
+  },
+  "start": -0.1288,
+  "points": [
+    [
+      "requested_service",
+      "Drug Nu",
+      0.0
+    ],
+    [
+      "diagnosis",
+      "multiple sclerosis",
+      1.23
+    ],
+    [
+      "prior_treatments",
+      "Drug Theta was tried for 20 weeks and a new lesion appeared.",
+      0.32
+    ],
+    [
+      "prior_treatments",
+      "Drug Iota was tried for 9 weeks and caused a rash.",
+      0.46
+    ],
+    [
+      "age_range",
+      "65+",
+      -0.26
+    ]
+  ],
+  "band": {
+    "cases": 365,
+    "from": 0.8,
+    "to": 0.9,
+    "won": 316
+  }
+}

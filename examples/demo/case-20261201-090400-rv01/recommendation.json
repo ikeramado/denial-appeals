@@ -1,0 +1,49 @@
+{
+  "answer": "appeal",
+  "probability": 0.8485,
+  "facts": {
+    "age_range": "31 to 40",
+    "requested_service": "Drug Iota",
+    "diagnosis": "rheumatoid arthritis",
+    "history": [],
+    "prior_treatments": [
+      "Drug Alpha was tried for 16 weeks without relief.",
+      "Drug Beta was tried for 12 weeks and caused liver warnings."
+    ],
+    "plan_denial_reason": "two preferred drugs were not tried first"
+  },
+  "start": -0.1288,
+  "points": [
+    [
+      "requested_service",
+      "Drug Iota",
+      0.0
+    ],
+    [
+      "diagnosis",
+      "rheumatoid arthritis",
+      -0.62
+    ],
+    [
+      "prior_treatments",
+      "Drug Alpha was tried for 16 weeks without relief.",
+      1.57
+    ],
+    [
+      "prior_treatments",
+      "Drug Beta was tried for 12 weeks and caused liver warnings.",
+      0.57
+    ],
+    [
+      "age_range",
+      "31 to 40",
+      0.32
+    ]
+  ],
+  "band": {
+    "cases": 365,
+    "from": 0.8,
+    "to": 0.9,
+    "won": 316
+  }
+}

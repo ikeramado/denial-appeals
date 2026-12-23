@@ -1,0 +1,28 @@
+{today}
+
+To: Invented Health Plan Appeals Department
+
+Re: Appeal of the denial of Drug Mu
+Member: Gus Invented
+Claim or reference number: DEMO-2004
+
+Dear Appeals Reviewer,
+
+I am writing to ask you to reconsider the denial of Drug Mu for Gus Invented.
+
+The plan denied Drug Mu because a cheaper drug was not tried first. (Source: rv04_denial_letter.txt, "We cannot cover Drug Mu because a cheaper drug was not tried first.")
+
+Drug Eta was tried for 14 weeks without clearing the skin. (Source: rv04_clinic_note.txt, "Drug Eta was tried for 14 weeks without clearing the skin.")
+
+The plan's letter sets the last day to file the appeal. (Source: rv04_denial_letter.txt, "Appeals must be filed by {deadline}.")
+
+Please review the enclosed documents and reconsider this decision.
+
+Sincerely,
+Dr Invented Sender
+Pharmacist
+Invented Example Clinic
+
+Notice: the clinical content of this draft needs a professional's review. It is not medical advice.
+
+INVENTED EXAMPLE. Not a real patient, plan or letter.

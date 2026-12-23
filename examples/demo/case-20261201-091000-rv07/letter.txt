@@ -1,0 +1,30 @@
+{today}
+
+To: Invented Health Plan Appeals Department
+
+Re: Appeal of the denial of Drug Omicron
+Member: June Invented
+Claim or reference number: DEMO-2007
+
+Dear Appeals Reviewer,
+
+I am writing to ask you to reconsider the denial of Drug Omicron for June Invented.
+
+The plan denied Drug Omicron because two preferred drugs were not tried first. (Source: rv07_denial_letter.txt, "We cannot cover Drug Omicron because two preferred drugs were not tried first.")
+
+Drug Lambda was tried for 8 weeks and caused vomiting. (Source: rv07_clinic_note.txt, "Drug Lambda was tried for 8 weeks and caused vomiting.")
+
+Drug Mu was tried for 6 weeks without relief. (Source: rv07_clinic_note.txt, "Drug Mu was tried for 6 weeks without relief.")
+
+The plan's letter sets the last day to file the appeal. (Source: rv07_denial_letter.txt, "Appeals must be filed by {deadline}.")
+
+Please review the enclosed documents and reconsider this decision.
+
+Sincerely,
+Dr Invented Sender
+Pharmacist
+Invented Example Clinic
+
+Notice: the clinical content of this draft needs a professional's review. It is not medical advice.
+
+INVENTED EXAMPLE. Not a real patient, plan or letter.

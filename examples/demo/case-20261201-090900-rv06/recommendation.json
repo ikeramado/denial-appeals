@@ -1,0 +1,43 @@
+{
+  "answer": "appeal",
+  "probability": 0.9012,
+  "facts": {
+    "age_range": "41 to 50",
+    "requested_service": "Drug Xi",
+    "diagnosis": "ulcerative colitis",
+    "history": [],
+    "prior_treatments": [
+      "Drug Kappa was tried for 12 weeks without relief."
+    ],
+    "plan_denial_reason": "the prior authorization form was incomplete"
+  },
+  "start": -0.1288,
+  "points": [
+    [
+      "requested_service",
+      "Drug Xi",
+      0.0
+    ],
+    [
+      "diagnosis",
+      "ulcerative colitis",
+      0.64
+    ],
+    [
+      "prior_treatments",
+      "Drug Kappa was tried for 12 weeks without relief.",
+      1.57
+    ],
+    [
+      "age_range",
+      "41 to 50",
+      0.13
+    ]
+  ],
+  "band": {
+    "cases": 1011,
+    "from": 0.9,
+    "to": 1.0000001,
+    "won": 970
+  }
+}

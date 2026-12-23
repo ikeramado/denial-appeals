@@ -1,0 +1,5 @@
+INVENTED EXAMPLE. Not a real patient, clinic or note.
+
+Clinic note
+The patient asked for Drug Eta for general tiredness.
+No diagnosis that Drug Eta treats was recorded.

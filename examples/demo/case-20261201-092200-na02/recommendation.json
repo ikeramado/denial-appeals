@@ -1,0 +1,43 @@
+{
+  "answer": "person_decides",
+  "probability": 0.3416,
+  "facts": {
+    "age_range": "11 to 20",
+    "requested_service": "Drug Gamma-2",
+    "diagnosis": "chronic back pain",
+    "history": [],
+    "prior_treatments": [
+      "Drug Zeta-2 was tried for 6 weeks and helped."
+    ],
+    "plan_denial_reason": "a preferred drug was not tried first"
+  },
+  "start": -0.1288,
+  "points": [
+    [
+      "requested_service",
+      "Drug Gamma-2",
+      0.0
+    ],
+    [
+      "diagnosis",
+      "chronic back pain",
+      -0.64
+    ],
+    [
+      "prior_treatments",
+      "Drug Zeta-2 was tried for 6 weeks and helped.",
+      0.37
+    ],
+    [
+      "age_range",
+      "11 to 20",
+      -0.26
+    ]
+  ],
+  "band": {
+    "cases": 128,
+    "from": 0.3,
+    "to": 0.5,
+    "won": 62
+  }
+}

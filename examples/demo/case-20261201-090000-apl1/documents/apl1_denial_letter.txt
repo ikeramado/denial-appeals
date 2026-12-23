@@ -1,0 +1,6 @@
+INVENTED EXAMPLE. Not a real patient, plan or letter.
+
+Invented Health Plan
+Notice of denial, claim DEMO-1001
+
+We cannot cover Drug Zeta because two preferred drugs were not tried first.

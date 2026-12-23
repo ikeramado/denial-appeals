@@ -1,0 +1,30 @@
+{
+  "recommended": [
+    [
+      "Pharmacy fill history",
+      "the dates of each trial"
+    ]
+  ],
+  "claims": [
+    {
+      "text": "The plan denied Drug Iota because two preferred drugs were not tried first.",
+      "document_id": "rv01_denial_letter.txt",
+      "quote": "We cannot cover Drug Iota because two preferred drugs were not tried first."
+    },
+    {
+      "text": "Drug Alpha was tried for 16 weeks without relief.",
+      "document_id": "rv01_clinic_note.txt",
+      "quote": "Drug Alpha was tried for 16 weeks without relief."
+    },
+    {
+      "text": "Drug Beta was tried for 12 weeks and caused liver warnings.",
+      "document_id": "rv01_clinic_note.txt",
+      "quote": "Drug Beta was tried for 12 weeks and caused liver warnings."
+    },
+    {
+      "text": "The plan's letter sets the last day to file the appeal.",
+      "document_id": "rv01_denial_letter.txt",
+      "quote": "Appeals must be filed by {deadline}."
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "answer": "appeal",
+  "probability": 0.88,
+  "facts": {
+    "age_range": "51 to 64",
+    "requested_service": "Drug Tau",
+    "diagnosis": "psoriatic arthritis",
+    "history": [],
+    "prior_treatments": [
+      "Drug Pi was tried for 14 weeks without relief.",
+      "Drug Rho was tried for 6 weeks and caused a rash."
+    ],
+    "plan_denial_reason": "two preferred drugs were not tried first"
+  },
+  "start": -0.1288,
+  "points": [
+    [
+      "requested_service",
+      "Drug Tau",
+      0.0
+    ],
+    [
+      "diagnosis",
+      "psoriatic arthritis",
+      0.2
+    ],
+    [
+      "prior_treatments",
+      "Drug Pi was tried for 14 weeks without relief.",
+      1.57
+    ],
+    [
+      "prior_treatments",
+      "Drug Rho was tried for 6 weeks and caused a rash.",
+      0.46
+    ],
+    [
+      "age_range",
+      "51 to 64",
+      -0.11
+    ]
+  ],
+  "band": {
+    "cases": 365,
+    "from": 0.8,
+    "to": 0.9,
+    "won": 316
+  }
+}

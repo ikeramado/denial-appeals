@@ -1,0 +1,9 @@
+{
+  "member_name": "Xia Invented",
+  "plan_name": "Invented Health Plan",
+  "claim_number": "DEMO-4010",
+  "service": "Drug Epsilon-2",
+  "age_range": "51 to 64",
+  "note": "INVENTED EXAMPLE. Not a real patient, plan or claim.",
+  "created": "2026-12-01T09:00:00.000000+00:00"
+}

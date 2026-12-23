@@ -1,0 +1,5 @@
+INVENTED EXAMPLE. Not a real patient, clinic or note.
+
+Clinic note
+The patient has asthma.
+Drug Omicron was tried for 10 weeks and caused tremor.

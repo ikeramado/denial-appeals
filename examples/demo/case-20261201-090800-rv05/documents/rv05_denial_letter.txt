@@ -1,0 +1,7 @@
+INVENTED EXAMPLE. Not a real patient, plan or letter.
+
+Example Mutual
+Notice of denial, claim DEMO-2005
+
+We cannot cover Drug Nu because the drug is on the plan's excluded list.
+Appeals must be filed by {deadline}.

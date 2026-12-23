@@ -1,0 +1,20 @@
+{
+  "recommended": [],
+  "claims": [
+    {
+      "text": "The plan denied Drug Mu because a cheaper drug was not tried first.",
+      "document_id": "rv04_denial_letter.txt",
+      "quote": "We cannot cover Drug Mu because a cheaper drug was not tried first."
+    },
+    {
+      "text": "Drug Eta was tried for 14 weeks without clearing the skin.",
+      "document_id": "rv04_clinic_note.txt",
+      "quote": "Drug Eta was tried for 14 weeks without clearing the skin."
+    },
+    {
+      "text": "The plan's letter sets the last day to file the appeal.",
+      "document_id": "rv04_denial_letter.txt",
+      "quote": "Appeals must be filed by {deadline}."
+    }
+  ]
+}

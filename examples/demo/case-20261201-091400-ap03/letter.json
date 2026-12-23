@@ -1,0 +1,25 @@
+{
+  "recommended": [],
+  "claims": [
+    {
+      "text": "The plan denied Drug Tau because two preferred drugs were not tried first.",
+      "document_id": "ap03_denial_letter.txt",
+      "quote": "We cannot cover Drug Tau because two preferred drugs were not tried first."
+    },
+    {
+      "text": "Drug Pi was tried for 14 weeks without relief.",
+      "document_id": "ap03_clinic_note.txt",
+      "quote": "Drug Pi was tried for 14 weeks without relief."
+    },
+    {
+      "text": "Drug Rho was tried for 6 weeks and caused a rash.",
+      "document_id": "ap03_clinic_note.txt",
+      "quote": "Drug Rho was tried for 6 weeks and caused a rash."
+    },
+    {
+      "text": "The plan's letter sets the last day to file the appeal.",
+      "document_id": "ap03_denial_letter.txt",
+      "quote": "Appeals must be filed by {deadline}."
+    }
+  ]
+}

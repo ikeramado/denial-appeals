@@ -1,0 +1,5 @@
+INVENTED EXAMPLE. Not a real patient, clinic or note.
+
+Clinic note
+The patient has chronic hives.
+Drug Nu was tried for 12 weeks without relief.

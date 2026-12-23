@@ -1,0 +1,6 @@
+INVENTED EXAMPLE. Not a real patient, clinic or note.
+
+Clinic note
+The patient has migraine with frequent attacks.
+Drug Epsilon was tried for 12 weeks without fewer attacks.
+Drug Zeta was tried for 8 weeks and caused dizziness.

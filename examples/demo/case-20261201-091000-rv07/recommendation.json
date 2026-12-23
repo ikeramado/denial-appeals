@@ -1,0 +1,49 @@
+{
+  "answer": "appeal",
+  "probability": 0.8315,
+  "facts": {
+    "age_range": "11 to 20",
+    "requested_service": "Drug Omicron",
+    "diagnosis": "juvenile arthritis",
+    "history": [],
+    "prior_treatments": [
+      "Drug Lambda was tried for 8 weeks and caused vomiting.",
+      "Drug Mu was tried for 6 weeks without relief."
+    ],
+    "plan_denial_reason": "two preferred drugs were not tried first"
+  },
+  "start": -0.1288,
+  "points": [
+    [
+      "requested_service",
+      "Drug Omicron",
+      0.0
+    ],
+    [
+      "diagnosis",
+      "juvenile arthritis",
+      -0.09
+    ],
+    [
+      "prior_treatments",
+      "Drug Lambda was tried for 8 weeks and caused vomiting.",
+      0.57
+    ],
+    [
+      "prior_treatments",
+      "Drug Mu was tried for 6 weeks without relief.",
+      1.51
+    ],
+    [
+      "age_range",
+      "11 to 20",
+      -0.26
+    ]
+  ],
+  "band": {
+    "cases": 365,
+    "from": 0.8,
+    "to": 0.9,
+    "won": 316
+  }
+}

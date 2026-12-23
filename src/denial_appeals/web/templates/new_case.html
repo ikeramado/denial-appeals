@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block body %}
+<h1>New case</h1>
+{% if error %}<p class="error" role="alert">{{ error }}</p>{% endif %}
+<form method="post" action="/cases/new">
+<p><label>Member name <input name="member_name" value="{{ values.member_name or '' }}" required></label></p>
+<p><label>Plan name <input name="plan_name" value="{{ values.plan_name or '' }}" required></label></p>
+<p><label>Claim number <input name="claim_number" value="{{ values.claim_number or '' }}" required></label></p>
+<p><label>Service <input name="service" value="{{ values.service or '' }}" required></label></p>
+<p><label>Age range <select name="age_range" required>
+{% for a in ages %}<option value="{{ a }}"{% if values.age_range == a %} selected{% endif %}>{{ a }}</option>{% endfor %}
+</select></label></p>
+<p><button type="submit">Create case</button></p>
+</form>
+{% endblock %}

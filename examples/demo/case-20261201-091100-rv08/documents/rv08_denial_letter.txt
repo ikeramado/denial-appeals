@@ -1,0 +1,6 @@
+INVENTED EXAMPLE. Not a real patient, plan or letter.
+
+Example Mutual
+Notice of denial, claim DEMO-2008
+
+We cannot cover Drug Pi because the plan says the drug is not medically necessary.

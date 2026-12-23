@@ -1,0 +1,49 @@
+{
+  "answer": "appeal",
+  "probability": 0.9218,
+  "facts": {
+    "age_range": "41 to 50",
+    "requested_service": "Drug Kappa",
+    "diagnosis": "Crohn's disease",
+    "history": [],
+    "prior_treatments": [
+      "Drug Gamma was tried for 10 weeks and the disease flared.",
+      "Drug Delta was tried for 6 weeks and caused severe nausea."
+    ],
+    "plan_denial_reason": "step therapy was not completed"
+  },
+  "start": -0.1288,
+  "points": [
+    [
+      "requested_service",
+      "Drug Kappa",
+      0.0
+    ],
+    [
+      "diagnosis",
+      "Crohn's disease",
+      0.96
+    ],
+    [
+      "prior_treatments",
+      "Drug Gamma was tried for 10 weeks and the disease flared.",
+      0.37
+    ],
+    [
+      "prior_treatments",
+      "Drug Delta was tried for 6 weeks and caused severe nausea.",
+      1.13
+    ],
+    [
+      "age_range",
+      "41 to 50",
+      0.13
+    ]
+  ],
+  "band": {
+    "cases": 1011,
+    "from": 0.9,
+    "to": 1.0000001,
+    "won": 970
+  }
+}

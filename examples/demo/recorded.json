@@ -1,0 +1,86 @@
+{
+  "1ff134495fd888d515572d2348966e627e4c41392f53f650f8ad362bc612dc27": {
+    "diagnosis": null,
+    "history": [],
+    "plan_denial_reason": "the records do not show the lab result our policy requires",
+    "prior_treatments": [],
+    "requested_service": "Drug Theta"
+  },
+  "670e5c239fe438337482290e37f4a6094d5cdf51b037315af94b175391f4e7ac": {
+    "diagnosis": null,
+    "history": [
+      "The patient asked for Drug Eta for general tiredness."
+    ],
+    "plan_denial_reason": "it was requested for a use the plan's list does not include",
+    "prior_treatments": [],
+    "requested_service": "Drug Eta"
+  },
+  "953d6d788129d4ebf1abcdad46e009fd5883fd1eeb5e38d82b562fa3aaef0353": {
+    "diagnosis": "plaque psoriasis",
+    "history": [],
+    "plan_denial_reason": "two preferred drugs were not tried first",
+    "prior_treatments": [
+      "Drug Alpha was tried for 12 weeks without relief.",
+      "Drug Beta was tried for 8 weeks and caused a rash."
+    ],
+    "requested_service": "Drug Zeta"
+  },
+  "9ba8798f03ac8a6a5857bbe4f2bfdf47569e1e56d397f1315ddf485b1ab88373": {
+    "claims": [
+      {
+        "document_id": "dna1_denial_letter.txt",
+        "quote": "it was requested for a use the plan's list does not include",
+        "text": "The plan denied Drug Eta for a use its list does not include."
+      },
+      {
+        "document_id": "dna1_clinic_note.txt",
+        "quote": "No diagnosis that Drug Eta treats was recorded.",
+        "text": "The clinic note records no diagnosis that Drug Eta treats."
+      }
+    ],
+    "missing_documents": [],
+    "recommended_documents": []
+  },
+  "a05b2d9d4d56709fe8eb34f16492ad59b2a8c60c4895c481471c4269b4dcf134": {
+    "claims": [
+      {
+        "document_id": "apl1_clinic_note.txt",
+        "quote": "Drug Alpha was tried for 12 weeks without relief.",
+        "text": "Drug Alpha, a preferred drug, was tried and did not help."
+      },
+      {
+        "document_id": "apl1_clinic_note.txt",
+        "quote": "Drug Beta was tried for 8 weeks and caused a rash.",
+        "text": "Drug Beta, a second preferred drug, was tried and caused a rash."
+      },
+      {
+        "document_id": "apl1_denial_letter.txt",
+        "quote": "two preferred drugs were not tried first",
+        "text": "The plan denied Drug Zeta because two preferred drugs were not tried."
+      }
+    ],
+    "missing_documents": [],
+    "recommended_documents": [
+      {
+        "document": "Pharmacy fill history",
+        "needed_for": "the dates of each trial"
+      }
+    ]
+  },
+  "c38f1370ea987c75ca6acd5389a9becde39295238616b6f054cff08ae45c2a55": {
+    "claims": [
+      {
+        "document_id": "mis1_denial_letter.txt",
+        "quote": "the records do not show the lab result our policy requires",
+        "text": "The plan denied Drug Theta for lack of a lab result."
+      }
+    ],
+    "missing_documents": [
+      {
+        "document": "Lab result",
+        "needed_for": "the plan's reason for the denial: the lab result its policy requires"
+      }
+    ],
+    "recommended_documents": []
+  }
+}

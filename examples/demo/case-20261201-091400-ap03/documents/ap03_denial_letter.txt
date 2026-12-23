@@ -1,0 +1,7 @@
+INVENTED EXAMPLE. Not a real patient, plan or letter.
+
+Example Mutual
+Notice of denial, claim DEMO-3003
+
+We cannot cover Drug Tau because two preferred drugs were not tried first.
+Appeals must be filed by {deadline}.

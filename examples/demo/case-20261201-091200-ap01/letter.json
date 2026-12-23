@@ -1,0 +1,20 @@
+{
+  "recommended": [],
+  "claims": [
+    {
+      "text": "The plan denied Drug Rho because a preferred drug was not tried first.",
+      "document_id": "ap01_denial_letter.txt",
+      "quote": "We cannot cover Drug Rho because a preferred drug was not tried first."
+    },
+    {
+      "text": "Drug Xi was tried for 12 weeks without relief.",
+      "document_id": "ap01_clinic_note.txt",
+      "quote": "Drug Xi was tried for 12 weeks without relief."
+    },
+    {
+      "text": "The plan's letter sets the last day to file the appeal.",
+      "document_id": "ap01_denial_letter.txt",
+      "quote": "Appeals must be filed by {deadline}."
+    }
+  ]
+}

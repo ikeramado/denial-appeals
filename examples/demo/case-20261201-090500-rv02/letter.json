@@ -1,0 +1,25 @@
+{
+  "recommended": [],
+  "claims": [
+    {
+      "text": "The plan denied Drug Kappa because step therapy was not completed.",
+      "document_id": "rv02_denial_letter.txt",
+      "quote": "We cannot cover Drug Kappa because step therapy was not completed."
+    },
+    {
+      "text": "Drug Gamma was tried for 10 weeks and the disease flared.",
+      "document_id": "rv02_clinic_note.txt",
+      "quote": "Drug Gamma was tried for 10 weeks and the disease flared."
+    },
+    {
+      "text": "Drug Delta was tried for 6 weeks and caused severe nausea.",
+      "document_id": "rv02_clinic_note.txt",
+      "quote": "Drug Delta was tried for 6 weeks and caused severe nausea."
+    },
+    {
+      "text": "The plan's letter sets the last day to file the appeal.",
+      "document_id": "rv02_denial_letter.txt",
+      "quote": "Appeals must be filed by {deadline}."
+    }
+  ]
+}

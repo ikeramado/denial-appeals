@@ -1,0 +1,20 @@
+{
+  "recommended": [],
+  "claims": [
+    {
+      "text": "The plan denied Drug Xi because the prior authorization form was incomplete.",
+      "document_id": "rv06_denial_letter.txt",
+      "quote": "We cannot cover Drug Xi because the prior authorization form was incomplete."
+    },
+    {
+      "text": "Drug Kappa was tried for 12 weeks without relief.",
+      "document_id": "rv06_clinic_note.txt",
+      "quote": "Drug Kappa was tried for 12 weeks without relief."
+    },
+    {
+      "text": "The plan's letter sets the last day to file the appeal.",
+      "document_id": "rv06_denial_letter.txt",
+      "quote": "Appeals must be filed by {deadline}."
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+INVENTED EXAMPLE. Not a real patient, plan or letter.
+
+Sample Care Plan
+Notice of denial, claim DEMO-3002
+
+We cannot cover Drug Sigma because the plan says the drug is not medically necessary.
+Appeals must be filed by {deadline}.

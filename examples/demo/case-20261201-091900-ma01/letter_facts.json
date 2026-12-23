@@ -1,0 +1,16 @@
+{
+  "document": "ma01_denial_letter.txt",
+  "is_denial": true,
+  "member_name": "Sol Invented",
+  "member_id": null,
+  "plan_name": "Example Mutual",
+  "claim_number": "DEMO-4005",
+  "service": "Drug Omega",
+  "denial_reason": null,
+  "birth_date": null,
+  "letter_date": null,
+  "deadline": "{deadline}",
+  "deadline_quote": "Appeals must be filed by {deadline}.",
+  "amount_cents": null,
+  "dropped": []
+}

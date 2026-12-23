@@ -1,0 +1,15 @@
+{
+  "recommended": [],
+  "claims": [
+    {
+      "text": "The plan denied Drug Pi because the plan says the drug is not medically necessary.",
+      "document_id": "rv08_denial_letter.txt",
+      "quote": "We cannot cover Drug Pi because the plan says the drug is not medically necessary."
+    },
+    {
+      "text": "Drug Nu was tried for 12 weeks without relief.",
+      "document_id": "rv08_clinic_note.txt",
+      "quote": "Drug Nu was tried for 12 weeks without relief."
+    }
+  ]
+}

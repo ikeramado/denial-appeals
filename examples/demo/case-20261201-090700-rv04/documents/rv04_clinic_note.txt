@@ -1,0 +1,5 @@
+INVENTED EXAMPLE. Not a real patient, clinic or note.
+
+Clinic note
+The patient has severe eczema.
+Drug Eta was tried for 14 weeks without clearing the skin.

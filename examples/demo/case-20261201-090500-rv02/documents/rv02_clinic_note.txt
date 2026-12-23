@@ -1,0 +1,6 @@
+INVENTED EXAMPLE. Not a real patient, clinic or note.
+
+Clinic note
+The patient has Crohn's disease.
+Drug Gamma was tried for 10 weeks and the disease flared.
+Drug Delta was tried for 6 weeks and caused severe nausea.

@@ -1,0 +1,6 @@
+INVENTED EXAMPLE. Not a real patient, plan or letter.
+
+Invented Health Plan
+Notice of denial, claim DEMO-1003
+
+We cannot cover Drug Theta because the records do not show the lab result our policy requires.

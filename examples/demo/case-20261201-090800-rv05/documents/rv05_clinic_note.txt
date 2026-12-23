@@ -1,0 +1,6 @@
+INVENTED EXAMPLE. Not a real patient, clinic or note.
+
+Clinic note
+The patient has multiple sclerosis.
+Drug Theta was tried for 20 weeks and a new lesion appeared.
+Drug Iota was tried for 9 weeks and caused a rash.

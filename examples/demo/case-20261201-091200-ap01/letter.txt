@@ -1,0 +1,28 @@
+{today}
+
+To: Invented Health Plan Appeals Department
+
+Re: Appeal of the denial of Drug Rho
+Member: Lena Invented
+Claim or reference number: DEMO-3001
+
+Dear Appeals Reviewer,
+
+I am writing to ask you to reconsider the denial of Drug Rho for Lena Invented.
+
+The plan denied Drug Rho because a preferred drug was not tried first. (Source: ap01_denial_letter.txt, "We cannot cover Drug Rho because a preferred drug was not tried first.")
+
+Drug Xi was tried for 12 weeks without relief. (Source: ap01_clinic_note.txt, "Drug Xi was tried for 12 weeks without relief.")
+
+The plan's letter sets the last day to file the appeal. (Source: ap01_denial_letter.txt, "Appeals must be filed by {deadline}.")
+
+Please review the enclosed documents and reconsider this decision.
+
+Sincerely,
+Dr Invented Sender
+Pharmacist
+Invented Example Clinic
+
+Notice: the clinical content of this draft needs a professional's review. It is not medical advice.
+
+INVENTED EXAMPLE. Not a real patient, plan or letter.

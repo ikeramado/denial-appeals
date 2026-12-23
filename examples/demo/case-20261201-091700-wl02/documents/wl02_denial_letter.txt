@@ -1,0 +1,7 @@
+INVENTED EXAMPLE. Not a real patient, plan or letter.
+
+Sample Care Plan
+Notice of denial, claim DEMO-4003
+
+We cannot cover Drug Chi because a preferred drug was not tried first.
+Appeals must be filed by {deadline}.

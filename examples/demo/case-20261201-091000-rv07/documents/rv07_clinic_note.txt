@@ -1,0 +1,6 @@
+INVENTED EXAMPLE. Not a real patient, clinic or note.
+
+Clinic note
+The patient has juvenile arthritis.
+Drug Lambda was tried for 8 weeks and caused vomiting.
+Drug Mu was tried for 6 weeks without relief.

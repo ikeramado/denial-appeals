@@ -1,0 +1,25 @@
+services:
+  app:
+    build: .
+    image: denial-appeals-app
+    command: ["python", "-m", "denial_appeals.web", "--host", "0.0.0.0"]
+    user: "${APP_UID:-10001}:${APP_GID:-10001}"
+    ports:
+      - "127.0.0.1:${APP_PORT:-8000}:8000"
+    environment:
+      DENIAL_APPEALS_HOME: /data
+    volumes:
+      - ./denial-appeals-data:/data
+    restart: unless-stopped
+
+  worker:
+    # The image `app` builds here. It is in no registry, so it is never looked for in one.
+    image: denial-appeals-app
+    pull_policy: never
+    command: ["python", "-m", "denial_appeals.work"]
+    user: "${APP_UID:-10001}:${APP_GID:-10001}"
+    environment:
+      DENIAL_APPEALS_HOME: /data
+    volumes:
+      - ./denial-appeals-data:/data
+    restart: unless-stopped

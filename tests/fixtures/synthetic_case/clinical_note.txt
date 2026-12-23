@@ -1,0 +1,5 @@
+Clinical note, 2026-02-20
+The patient is a 45-year-old with chronic condition Q.
+Drug Alpha was tried for 12 weeks without relief.
+Drug Beta caused a severe rash and was stopped.
+The treating clinician requests Drug Zeta 50 mg once daily.

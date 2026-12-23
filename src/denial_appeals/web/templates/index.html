@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block body %}
+<section id="summary">
+<div class="who">
+<h1>Queue</h1>
+<p><strong>{{ summary.waiting }}</strong> items wait for review. There is <strong>{{ money(summary.at_stake) }}</strong> in items not yet approved or closed.</p>
+<p class="due"><strong>{{ summary.due }}</strong> due in {{ summary.days }} days</p>
+</div>
+{% if summary.limit_reached %}<p class="error" role="alert">The daily limit is reached: no new model call starts until tomorrow or until the limit is raised in <a href="/settings">Settings</a>.</p>{% endif %}
+{% if demo %}<p class="notice" role="status">{{ demo_prepared }}</p>
+{% elif not summary.preparing %}<p class="notice" role="status">No program is preparing the items now. Items stay as they are until it runs.</p>{% endif %}
+{% if not summary.key_set %}<p class="notice" role="status">No API key is set. Set it in <a href="/settings">Settings</a>: nothing can be prepared without it.</p>{% endif %}
+{% if key_problem() == "key" %}<p class="error" role="alert">The Claude API refused the API key: it is wrong, has ended or may not be used here. Save a new one in <a href="/settings">Settings</a>. Nothing is prepared until then, and no item is lost.</p>
+{% elif key_problem() == "credit" %}<p class="error" role="alert">The Anthropic account of the API key has no credit left. Add credit at Anthropic: preparing goes on by itself within a few minutes, and no item is lost.</p>{% endif %}
+<p class="small spent">Spent today: <strong>{{ dollars(summary.spent) }}</strong> of a daily limit of <strong>{{ dollars(summary.limit) }}</strong>.</p>
+</section>
+<nav aria-label="Tabs" class="tabs"><ul>
+{% for key, label, count in tabs %}<li{% if not count %} class="none"{% endif %}><a href="/?tab={{ key }}"{% if key == tab %} aria-current="page"{% endif %}>{% if key == tab %}<strong>{{ label }} ({{ count }})</strong>{% else %}{{ label }} ({{ count }}){% endif %}</a></li>
+{% endfor %}</ul></nav>
+<section id="items">
+<h2>{% for key, label, count in tabs %}{% if key == tab %}{{ label }}{% endif %}{% endfor %}</h2>
+{% if items %}
+<table class="agenda">
+<thead><tr><th>Appeal by</th><th>Member</th><th class="num">Amount</th><th class="num">Chance</th><th>State and cost</th></tr></thead>
+<tbody>
+{% for name, own in groups %}<tr class="group"><th colspan="5" scope="rowgroup">{{ name }}</th></tr>
+{% for i in own %}<tr>
+<td class="when{% if i.deadline and i.deadline < today %} late{% endif %}">{% if i.deadline %}<time datetime="{{ i.deadline.isoformat() }}">{{ long_date(i.deadline) }}</time><br><span>{{ days_left(i.deadline, today) }}</span>{% else %}not found{% endif %}</td>
+<td class="whom"><a href="/cases/{{ i.case_id }}">{{ i.member_name or "Member not read yet" }}</a><br>{{ i.service or "Service not read yet" }}, denied by {{ i.payer or "a plan not read yet" }}</td>
+<td class="num">{{ money(i.amount_cents) }}</td>
+<td class="num">{{ chance_text(i.probability) }}</td>
+<td class="small"><span class="badge badge-{{ i.state }}">{{ state_words[i.state] }}</span><br><span class="cost">{{ cost_text(i.cost_usd) }}</span></td>
+</tr>
+{% endfor %}{% endfor %}</tbody>
+</table>
+{% else %}<p>{% if nothing %}No cases yet.{% else %}Nothing here.{% endif %}</p>{% endif %}
+<p>{% if page > 1 %}<a href="/?tab={{ tab }}&amp;page={{ page - 1 }}">Previous page</a>{% endif %}
+{% if has_next %}<a href="/?tab={{ tab }}&amp;page={{ page + 1 }}">Next page</a>{% endif %}</p>
+<p><a href="/queue.csv?tab={{ tab }}">Download this tab as a spreadsheet file (CSV)</a></p>
+</section>
+{% if not demo %}<p><a href="/cases/new">Create a case</a></p>{% endif %}
+{% endblock %}

@@ -1,0 +1,7 @@
+INVENTED EXAMPLE. Not a real patient, plan or letter.
+
+Invented Health Plan
+Notice of denial, claim DEMO-4007
+
+We cannot cover Drug Beta-2 because a preferred drug was not tried first.
+Appeals must be filed by {deadline}.

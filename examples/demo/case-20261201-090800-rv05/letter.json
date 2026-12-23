@@ -1,0 +1,30 @@
+{
+  "recommended": [
+    [
+      "MRI report",
+      "the date of the new lesion"
+    ]
+  ],
+  "claims": [
+    {
+      "text": "The plan denied Drug Nu because the drug is on the plan's excluded list.",
+      "document_id": "rv05_denial_letter.txt",
+      "quote": "We cannot cover Drug Nu because the drug is on the plan's excluded list."
+    },
+    {
+      "text": "Drug Theta was tried for 20 weeks and a new lesion appeared.",
+      "document_id": "rv05_clinic_note.txt",
+      "quote": "Drug Theta was tried for 20 weeks and a new lesion appeared."
+    },
+    {
+      "text": "Drug Iota was tried for 9 weeks and caused a rash.",
+      "document_id": "rv05_clinic_note.txt",
+      "quote": "Drug Iota was tried for 9 weeks and caused a rash."
+    },
+    {
+      "text": "The plan's letter sets the last day to file the appeal.",
+      "document_id": "rv05_denial_letter.txt",
+      "quote": "Appeals must be filed by {deadline}."
+    }
+  ]
+}

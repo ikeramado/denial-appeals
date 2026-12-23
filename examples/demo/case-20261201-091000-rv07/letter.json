@@ -1,0 +1,25 @@
+{
+  "recommended": [],
+  "claims": [
+    {
+      "text": "The plan denied Drug Omicron because two preferred drugs were not tried first.",
+      "document_id": "rv07_denial_letter.txt",
+      "quote": "We cannot cover Drug Omicron because two preferred drugs were not tried first."
+    },
+    {
+      "text": "Drug Lambda was tried for 8 weeks and caused vomiting.",
+      "document_id": "rv07_clinic_note.txt",
+      "quote": "Drug Lambda was tried for 8 weeks and caused vomiting."
+    },
+    {
+      "text": "Drug Mu was tried for 6 weeks without relief.",
+      "document_id": "rv07_clinic_note.txt",
+      "quote": "Drug Mu was tried for 6 weeks without relief."
+    },
+    {
+      "text": "The plan's letter sets the last day to file the appeal.",
+      "document_id": "rv07_denial_letter.txt",
+      "quote": "Appeals must be filed by {deadline}."
+    }
+  ]
+}

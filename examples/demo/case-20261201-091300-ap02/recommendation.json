@@ -1,0 +1,43 @@
+{
+  "answer": "appeal",
+  "probability": 0.5746,
+  "facts": {
+    "age_range": "21 to 30",
+    "requested_service": "Drug Sigma",
+    "diagnosis": "asthma",
+    "history": [],
+    "prior_treatments": [
+      "Drug Omicron was tried for 10 weeks and caused tremor."
+    ],
+    "plan_denial_reason": "the plan says the drug is not medically necessary"
+  },
+  "start": -0.1288,
+  "points": [
+    [
+      "requested_service",
+      "Drug Sigma",
+      0.0
+    ],
+    [
+      "diagnosis",
+      "asthma",
+      -0.12
+    ],
+    [
+      "prior_treatments",
+      "Drug Omicron was tried for 10 weeks and caused tremor.",
+      0.51
+    ],
+    [
+      "age_range",
+      "21 to 30",
+      0.04
+    ]
+  ],
+  "band": {
+    "cases": 93,
+    "from": 0.5,
+    "to": 0.6,
+    "won": 53
+  }
+}

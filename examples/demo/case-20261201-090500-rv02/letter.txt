@@ -1,0 +1,30 @@
+{today}
+
+To: Example Mutual Appeals Department
+
+Re: Appeal of the denial of Drug Kappa
+Member: Eli Invented
+Claim or reference number: DEMO-2002
+
+Dear Appeals Reviewer,
+
+I am writing to ask you to reconsider the denial of Drug Kappa for Eli Invented.
+
+The plan denied Drug Kappa because step therapy was not completed. (Source: rv02_denial_letter.txt, "We cannot cover Drug Kappa because step therapy was not completed.")
+
+Drug Gamma was tried for 10 weeks and the disease flared. (Source: rv02_clinic_note.txt, "Drug Gamma was tried for 10 weeks and the disease flared.")
+
+Drug Delta was tried for 6 weeks and caused severe nausea. (Source: rv02_clinic_note.txt, "Drug Delta was tried for 6 weeks and caused severe nausea.")
+
+The plan's letter sets the last day to file the appeal. (Source: rv02_denial_letter.txt, "Appeals must be filed by {deadline}.")
+
+Please review the enclosed documents and reconsider this decision.
+
+Sincerely,
+Dr Invented Sender
+Pharmacist
+Invented Example Clinic
+
+Notice: the clinical content of this draft needs a professional's review. It is not medical advice.
+
+INVENTED EXAMPLE. Not a real patient, plan or letter.

@@ -1,0 +1,42 @@
+{"case_id": "SYN0001", "status": "excluded"}
+{"case_id": "SYN0002", "status": "answered", "answer": "appeal", "probability": 0.7}
+{"case_id": "SYN0003", "status": "answered", "answer": "do_not_appeal", "probability": 0.3}
+{"case_id": "SYN0004", "status": "answered", "answer": "appeal", "probability": 0.7}
+{"case_id": "SYN0005", "status": "failed"}
+{"case_id": "SYN0006", "status": "answered", "answer": "do_not_appeal", "probability": 0.3}
+{"case_id": "SYN0007", "status": "answered", "answer": "not_enough_information"}
+{"case_id": "SYN0008", "status": "answered", "answer": "appeal", "probability": 0.7}
+{"case_id": "SYN0009", "status": "answered", "answer": "do_not_appeal", "probability": 0.3}
+{"case_id": "SYN0010", "status": "answered", "answer": "do_not_appeal", "probability": 0.3}
+{"case_id": "SYN0011", "status": "answered", "answer": "appeal", "probability": 0.7}
+{"case_id": "SYN0012", "status": "answered", "answer": "do_not_appeal", "probability": 0.3}
+{"case_id": "SYN0013", "status": "answered", "answer": "appeal", "probability": 0.7}
+{"case_id": "SYN0014", "status": "answered", "answer": "appeal", "probability": 0.7}
+{"case_id": "SYN0015", "status": "excluded"}
+{"case_id": "SYN0016", "status": "answered", "answer": "appeal", "probability": 0.7}
+{"case_id": "SYN0017", "status": "answered", "answer": "appeal", "probability": 0.7}
+{"case_id": "SYN0018", "status": "answered", "answer": "not_enough_information"}
+{"case_id": "SYN0019", "status": "failed"}
+{"case_id": "SYN0020", "status": "answered", "answer": "do_not_appeal", "probability": 0.3}
+{"case_id": "SYN0021", "status": "answered", "answer": "do_not_appeal", "probability": 0.3}
+{"case_id": "SYN0022", "status": "answered", "answer": "appeal", "probability": 0.7}
+{"case_id": "SYN0023", "status": "answered", "answer": "appeal", "probability": 0.7}
+{"case_id": "SYN0024", "status": "answered", "answer": "do_not_appeal", "probability": 0.3}
+{"case_id": "SYN0025", "status": "answered", "answer": "do_not_appeal", "probability": 0.3}
+{"case_id": "SYN0026", "status": "answered", "answer": "appeal", "probability": 0.7}
+{"case_id": "SYN0027", "status": "answered", "answer": "do_not_appeal", "probability": 0.3}
+{"case_id": "SYN0028", "status": "answered", "answer": "appeal", "probability": 0.7}
+{"case_id": "SYN0029", "status": "excluded"}
+{"case_id": "SYN0030", "status": "answered", "answer": "appeal", "probability": 0.7}
+{"case_id": "SYN0031", "status": "answered", "answer": "appeal", "probability": 0.7}
+{"case_id": "SYN0032", "status": "answered", "answer": "appeal", "probability": 0.7}
+{"case_id": "SYN0033", "status": "failed"}
+{"case_id": "SYN0034", "status": "answered", "answer": "appeal", "probability": 0.7}
+{"case_id": "SYN0035", "status": "answered", "answer": "do_not_appeal", "probability": 0.3}
+{"case_id": "SYN0036", "status": "answered", "answer": "do_not_appeal", "probability": 0.3}
+{"case_id": "SYN0037", "status": "answered", "answer": "appeal", "probability": 0.7}
+{"case_id": "SYN0038", "status": "answered", "answer": "appeal", "probability": 0.7}
+{"case_id": "SYN0039", "status": "answered", "answer": "do_not_appeal", "probability": 0.3}
+{"case_id": "SYN0040", "status": "answered", "answer": "not_enough_information"}
+{"case_id": "SYN0041", "status": "answered", "answer": "appeal", "probability": 0.7}
+{"case_id": "SYN0042", "status": "answered", "answer": "do_not_appeal", "probability": 0.3}

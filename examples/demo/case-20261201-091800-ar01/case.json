@@ -1,0 +1,9 @@
+{
+  "member_name": "Rae Invented",
+  "plan_name": "Invented Health Plan",
+  "claim_number": "DEMO-4004",
+  "service": "Drug Psi",
+  "age_range": "21 to 30",
+  "note": "INVENTED EXAMPLE. Not a real patient, plan or claim.",
+  "created": "2026-12-01T09:00:00.000000+00:00"
+}

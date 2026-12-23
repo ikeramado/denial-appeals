@@ -1,0 +1,9 @@
+{
+  "member_name": "Blair Invented",
+  "plan_name": "Invented Health Plan",
+  "claim_number": "DEMO-1002",
+  "service": "Drug Eta",
+  "age_range": "21 to 30",
+  "note": "INVENTED EXAMPLE. Not a real patient, plan or claim.",
+  "created": "2026-12-01T09:01:00.000000+00:00"
+}

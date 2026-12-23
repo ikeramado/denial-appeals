@@ -1,0 +1,6 @@
+INVENTED EXAMPLE. Not a real patient, plan or letter.
+
+Invented Health Plan
+Notice of denial, claim DEMO-1002
+
+We cannot cover Drug Eta because it was requested for a use the plan's list does not include.
