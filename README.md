@@ -3,6 +3,8 @@
 **When a claim is refused, someone has to gather the proof, decide whether to fight it, and write
 an answer before the deadline. This app does the gathering and the writing, and a person approves.**
 
+**[See the story of one claim](https://ikeramado.github.io/denial-appeals/)**, in a minute and without installing anything.
+
 ![The work queue, grouped by how soon each appeal is due](docs/images/queue.png)
 
 This is a working sample, built for one of the harder cases: medical claims that a health plan

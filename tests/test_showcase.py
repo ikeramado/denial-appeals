@@ -23,4 +23,5 @@ def test_every_photo_and_font_exists():
 
 def test_the_page_loads_nothing_from_outside_and_gives_no_address():
     page = PAGE.read_text(encoding="utf-8")
-    assert "http" not in page and "@" not in page.replace("@font-face", "").replace("@media", "")
+    assert "http" not in page
+    assert re.findall(r"@(?!font-face|media|keyframes)", page) == []
