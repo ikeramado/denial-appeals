@@ -111,3 +111,11 @@ def test_invented_clinic_section_gives_the_commands_in_order_and_the_cost():
     assert "Everything in this section is invented" in flat
     assert "`http://ehr:8080/fhir`" in flat
     assert "Never load a real patient" in flat
+
+
+def test_license_section_names_the_license_and_the_file_holds_it():
+    assert "[PolyForm Noncommercial 1.0.0](LICENSE.md)" in named_section("## License")
+    text = (README.parent / "LICENSE.md").read_text(encoding="utf-8")
+    assert text.startswith("Required Notice: Copyright 2026 ikeramado")
+    assert "# PolyForm Noncommercial License 1.0.0" in text
+    assert "Any noncommercial purpose is a permitted purpose." in text

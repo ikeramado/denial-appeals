@@ -1,8 +1,8 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Refused claims, answered with proof</title>
-<meta name="description" content="A working sample: refused claims in one queue, each with an answer drafted from the records and approved by a person. Built for denied medical claims.">
+<title>They didn't pay you. You have the proof.</title>
+<meta name="description" content="When someone refuses to pay, there is limited time to prove them wrong. A working example, built for a medical clinic: it finds the proof, writes the answer, and a person approves it.">
 <style>
 /* A paper claim form is printed in red ink and filled in by typewriter; a person signs it in blue. */
 @font-face { font-family: "Archivo"; font-weight: 100 900; font-stretch: 62% 125%; font-display: swap;
@@ -24,14 +24,23 @@ p { margin: 0; max-width: 36rem; text-wrap: pretty; }
 .hero p { font-size: 1.3rem; line-height: 1.4; margin-top: 1.75rem; }
 .hero .note { font-size: 1rem; margin-top: 2rem; padding-top: 1rem; border-top: 1px solid #fff; }
 .hero .text { padding: 4.5rem 0; }
-.hero svg { display: block; width: 100%; height: auto; margin: 2rem 0 -5rem; }
+.hero svg { display: block; width: 100%; height: auto; margin: 1rem 0 -1rem; }
 
-.problem { padding: 6rem 0; }
-.problem .words { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 2rem 4rem; align-items: end; }
 .under { font-size: 1rem; margin-top: 0.75rem; }
 
+/* the clock: the scroll takes the days away */
+.pin .clock { height: 320vh; }
+.clock .in { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 3rem; align-items: center; padding-block: 3rem; }
+.pin .clock .in { position: sticky; top: 0; height: 100vh; height: 100svh; padding-block: 3vh; }
+.clock h2 { font-size: clamp(3rem, 6.6vw, 6rem); line-height: 0.93; }
+.clock svg { display: block; width: 100%; height: 100%; max-height: 88vh; overflow: visible; }
+.clock .say { margin-top: 2rem; } .clock .say p { font-size: clamp(1.4rem, 2.5vw, 2.1rem); line-height: 1.25; }
+.pin .clock .say { display: grid; } .pin .clock .say p { grid-area: 1 / 1; transition: opacity 0.25s; } .pin .clock .say p:not(.on) { opacity: 0; }
+.clock .say b { color: var(--red); } #lost { transform-box: fill-box; transform-origin: center; }
+.hero svg { transform: translate(calc(var(--mx, 0) * 14px), calc(var(--my, 0) * 10px)); transition: transform 0.25s ease-out; }
+
 /* the cases: one square is 25 of them; the scroll colours and then sorts them */
-.js .cases { height: 320vh; }
+.js .cases { height: 270vh; }
 .cases .in { position: sticky; top: 0; height: 100vh; height: 100svh; display: flex; flex-direction: column; padding-block: clamp(1.5rem, 6vh, 4rem); }
 .cases canvas { display: block; width: 100%; flex: 1; min-height: 0; margin: 1.5rem 0 1rem; }
 .cases .say { display: grid; margin-top: 1rem; }
@@ -41,9 +50,10 @@ p { margin: 0; max-width: 36rem; text-wrap: pretty; }
 html:not(.js) .cases .in { position: static; height: auto; } html:not(.js) .cases .say { display: block; } html:not(.js) .cases canvas { display: none; }
 
 /* one claim, followed from the stamp to the signature */
-.story { background: var(--tint); }
+.story { background: var(--tint); transition: background-color 0.6s, color 0.6s; }
+.js .story[data-n="1"], .js .story[data-n="9"] { background: var(--red); color: #fff; }
 .story .in { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); gap: 0 4rem; }
-.story h2 { padding-top: 6rem; grid-column: 1; } .story .steps { grid-column: 1; }
+.story h2 { font-size: clamp(2.8rem, 5.6vw, 5rem); padding-top: 5rem; grid-column: 1; } .story .steps { grid-column: 1; }
 .stage { grid-column: 2; grid-row: 1 / span 2; align-self: start; position: sticky; top: 0; height: 100vh; height: 100svh; display: flex; align-items: center; }
 .stage svg { display: block; width: 100%; height: 100%; max-height: 46rem; overflow: visible; }
 .step { min-height: 78vh; display: flex; flex-direction: column; justify-content: center; }
@@ -51,7 +61,7 @@ html:not(.js) .cases .in { position: static; height: auto; } html:not(.js) .case
 .step h3 { font-stretch: 78%; font-weight: 800; font-size: clamp(1.7rem, 3.1vw, 2.7rem); line-height: 1.04; margin: 0 0 0.75rem; }
 .step p { font-size: clamp(1.125rem, 1.6vw, 1.35rem); line-height: 1.42; }
 .step p + p { margin-top: 0.75rem; }
-.step .how { font-size: 1.05rem; color: #6b3a34; }
+.step .how { font-size: 1.05rem; opacity: 0.8; }
 .sans { font-family: "Archivo", Arial, sans-serif; } .typed { font-family: "Typed", "Courier New", monospace; }
 
 .pen { fill: none; stroke: var(--pen); stroke-linecap: round; stroke-linejoin: round; }
@@ -68,7 +78,7 @@ html:not(.js) .stage { position: static; height: auto; }
 .js .on .stamp { animation: slam 0.5s 0.25s both cubic-bezier(0.3, 1.5, 0.6, 1); }
 /* the note is alone on the table in step 2, then makes room */
 .note { transition: transform 0.9s cubic-bezier(0.2, 0.8, 0.2, 1); }
-.js .stage[data-n="2"] .note { transform: translate(-18px, 172px) scale(1.06); }
+.js .story[data-n="2"] .note { transform: translate(-18px, 172px) scale(1.06); }
 .needle { transition: transform 0.9s cubic-bezier(0.3, 1.3, 0.5, 1); }
 .fill { transition: transform 0.9s cubic-bezier(0.3, 1.3, 0.5, 1); transform-origin: 40px 0; }
 @keyframes slam { from { opacity: 0; transform: scale(2.6) rotate(14deg); } 60% { opacity: 1; } to { opacity: 1; transform: none; } }
@@ -87,12 +97,34 @@ html:not(.js) .stage { position: static; height: auto; }
 /* the photo's own side margins are cut off, so its words are larger */
 .shot img { display: block; width: 117%; max-width: none; height: auto; margin-left: -8.5%; }
 
-.lines { background: var(--ink); color: #fff; padding: 6rem 0; }
-.lines h2 + p { margin-top: 1.25rem; }
-table { width: 100%; border-collapse: collapse; margin: 3rem 0 2rem; }
-th, td { text-align: left; vertical-align: top; padding: 1.1rem 1.5rem 1.1rem 0; border-top: 1px solid #ffffff66; font-weight: 400; }
-thead th { border: 0; padding-bottom: 0.5rem; font-size: 1rem; color: #ffb3a8; }
-tbody th { font-stretch: 78%; font-weight: 700; font-size: 1.45rem; line-height: 1.15; width: 34%; }
+/* the other businesses: the scroll brings each one's claim, its stamp and its proof */
+.others { background: var(--ink); color: #fff; transition: background-color 0.5s; }
+.others[data-bg="red"] { background: var(--red); } .others[data-bg="blue"] { background: var(--pen); } .others[data-bg="deep"] { background: #8a1810; } .others[data-bg="wood"] { background: #96501f; }
+.pin .others { height: 940vh; }
+.pin .pinned { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
+.beat { max-width: 86rem; margin: 0 auto; padding: 3rem max(4vw, 1.25rem); }
+.pin .beat { position: absolute; inset: 0; visibility: hidden; padding-block: 2vh; }
+.others h2 { font-size: clamp(4rem, 14vw, 13rem); line-height: 0.88; }
+.open { display: flex; flex-direction: column; justify-content: center; } .open p { font-size: clamp(1.4rem, 3vw, 2.4rem); line-height: 1.25; margin-top: 2rem; max-width: none; }
+.biz { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: 3rem; align-items: center; }
+.biz h3 { font-stretch: 72%; font-weight: 800; font-size: clamp(3rem, 7.6vw, 7.2rem); line-height: 0.9; margin: 0; text-wrap: balance; }
+.biz p { font-size: clamp(1.3rem, 2.2vw, 1.9rem); line-height: 1.25; margin-top: 1.5rem; }
+.biz ul { list-style: none; margin: 1.75rem 0 0; padding: 0; font-size: clamp(1.15rem, 1.6vw, 1.4rem); }
+.biz li { padding: 0.5rem 0; border-top: 1px solid #ffffff80; max-width: 24rem; }
+.biz svg { display: block; width: 100%; height: 100%; max-height: 92vh; overflow: visible; }
+.mini { transform-box: fill-box; transform-origin: center; } .mark { transform-box: fill-box; transform-origin: center; } .tick { transform-box: fill-box; transform-origin: center; }
+.close { display: flex; flex-direction: column; justify-content: center; } .close h2 { font-size: clamp(3.4rem, 10vw, 9.5rem); }
+.close svg { display: block; width: 100%; height: auto; max-height: 44vh; margin: 2rem 0 1.5rem; overflow: visible; }
+.close p { font-size: clamp(1.1rem, 1.6vw, 1.35rem); max-width: 52rem; }
+
+/* the clinic's ending: the scroll signs */
+.signed { background: var(--pen); color: #fff; }
+.signed .in { padding-block: 4rem; } .pin .signed { height: 260vh; }
+.pin .signed .in { position: sticky; top: 0; height: 100vh; height: 100svh; display: flex; flex-direction: column; justify-content: center; padding-block: 3vh; }
+.signed h2 { font-size: clamp(3.6rem, 12.5vw, 11.5rem); line-height: 0.88; }
+.signed svg { display: block; width: 100%; height: auto; max-height: 46vh; margin: 1rem 0; }
+.signed path { fill: none; stroke: #fff; stroke-width: 3.2; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; }
+.signed p { font-size: clamp(1.2rem, 2vw, 1.6rem); max-width: none; }
 
 .measured { padding: 6rem 0; }
 .figures { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2.5rem; margin: 3rem 0; }
@@ -104,30 +136,41 @@ tbody th { font-stretch: 78%; font-weight: 700; font-size: 1.45rem; line-height:
 .end { background: var(--red); color: #fff; padding: 5rem 0; }
 .end .in { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 2rem 4rem; }
 .end p + p { margin-top: 1rem; }
+.call { grid-column: 1 / -1; padding-bottom: 4rem; margin-bottom: 2rem; border-bottom: 1px solid #fff; }
+.call h2 { font-size: clamp(3.4rem, 11vw, 10rem); line-height: 0.88; }
+.call p { font-size: clamp(1.4rem, 2.6vw, 2.1rem); line-height: 1.25; margin-top: 2rem; max-width: 46rem; }
+.call ol { list-style: none; counter-reset: ask; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; margin: 2.5rem 0 0; padding: 0; }
+.call li { counter-increment: ask; background: #fff; color: var(--ink); padding: 1rem 1.25rem 1.75rem; font-size: 1.35rem; line-height: 1.2; font-weight: 700; }
+.call li::before { content: counter(ask) "."; display: block; color: var(--red); margin-bottom: 1.25rem; }
+.end h3 { font-stretch: 72%; font-weight: 800; font-size: clamp(1.8rem, 3vw, 2.6rem); line-height: 1; margin: 0; }
 a:focus-visible { outline: 3px solid var(--pen); outline-offset: 3px; }
 
 @media (max-width: 56rem) {
-  .hero .in, .problem .words, .shot, .end .in { grid-template-columns: minmax(0, 1fr); }
-  .hero .in { gap: 0; } .hero .text { padding: 3rem 0 0; } .hero svg { max-width: 34rem; margin: 1.5rem auto -3rem; }
-  .problem, .screens, .lines, .measured { padding: 4rem 0; } 
-  .story .in { display: block; } .story h2 { padding: 4rem 0 1.5rem; }
-  .stage { height: 54vh; height: 54svh; background: var(--tint); z-index: 1; border-bottom: 2px solid var(--red); padding: 0.5rem 0; overflow: hidden; }
+  .call ol { grid-template-columns: minmax(0, 1fr); gap: 0.75rem; } .call li::before { display: inline; margin-right: 0.5rem; }
+  .hero .in, .clock .in, .biz, .shot, .end .in { grid-template-columns: minmax(0, 1fr); }
+  .hero .in { gap: 0; } .hero .text { padding: 3rem 0 0; } .hero svg { max-width: 34rem; margin: 1rem auto -0.5rem; }
+  .screens, .measured { padding: 4rem 0; }
+  .pin .clock .in, .pin .biz { display: flex; flex-direction: column; align-items: stretch; justify-content: flex-start; gap: 1rem; padding-block: 1.25rem; }
+  .clock svg, .biz svg { flex: 1; min-height: 0; height: auto; } .biz p { margin-top: 0.75rem; }
+  .biz ul { margin-top: 0.75rem; font-size: 1.05rem; } .biz li { padding: 0.2rem 0; border: 0; } .clock .say { margin-top: 1rem; } 
+  .story .in { display: block; background: inherit; } .story h2 { padding: 4rem 0 1.5rem; }
+  .stage { height: 54vh; height: 54svh; background: inherit; z-index: 1; border-bottom: 2px solid var(--red); padding: 0.5rem 0; overflow: hidden; }
   .step, .step:last-child { min-height: 62vh; justify-content: flex-start; padding-top: 1.5rem; }
   .figures { grid-template-columns: minmax(0, 1fr); }
-  thead { display: none; } tr { display: block; padding: 1.1rem 0; border-top: 1px solid #ffffff66; }
-  tbody th, td { display: block; width: auto; border: 0; padding: 0 0 0.3rem; }
 }
 @media (prefers-reduced-motion: reduce) { *, *::before { transition: none !important; animation: none !important; } }
 </style></head>
 <body>
 <header class="hero"><div class="in">
 <div class="text">
-<h1>Refused claims, answered with proof before the deadline</h1>
-<p>An insurer refuses to pay. This app finds the proof and writes the answer. Your staff read it and approve.</p>
-<p class="note">An example of a system built to order, here for a medical clinic. The patients and amounts are
-invented, and no clinic uses it yet.</p>
+<h1>They didn't pay you. You have the proof.</h1>
+<p>But it is scattered, the deadline is close, and nobody has the time. See how the proof gets found, the
+answer gets written, and your staff only have to read and approve.</p>
+<p class="note">An example of a system built to order. The one built here is for a medical clinic. Patients and
+amounts are invented, and no clinic uses it yet.</p>
 </div>
-<svg viewBox="0 0 640 720" role="img" aria-label="A claim form stamped Denied, and over it the answer: a statement, the line of the clinic note that proves it, and a signature">
+<svg viewBox="-50 -120 710 840" role="img" aria-label="A claim form stamped Denied, and over it the answer: a statement, the line of the clinic note that proves it, and a signature">
+<g transform="translate(292 -92) rotate(9)"><path d="M10 12h330v430H10z" fill="#000" opacity=".22"/><path d="M0 0h330v430H0z" fill="#fff"/><path d="M0 0h330v54H0z" fill="#fbe4df"/><text class="sans" x="18" y="36" font-size="24" fill="#cf2a1e" font-weight="800">From the store</text><path d="M0 54h330v70H0z" fill="none" stroke="#cf2a1e" stroke-width="1.5"/><text class="sans" x="18" y="78" font-size="14" fill="#cf2a1e" >Paid</text><text class="typed" x="18" y="110" font-size="23" fill="#1a1413" >$9,850.00</text></g><g transform="translate(-26 -56) rotate(-11)"><path d="M10 12h330v430H10z" fill="#000" opacity=".22"/><path d="M0 0h330v430H0z" fill="#fff"/><path d="M0 0h330v54H0z" fill="#fbe4df"/><text class="sans" x="18" y="36" font-size="24" fill="#cf2a1e" font-weight="800">From the bank</text><path d="M0 54h330v70H0z" fill="none" stroke="#cf2a1e" stroke-width="1.5"/><text class="sans" x="18" y="78" font-size="14" fill="#cf2a1e" >Taken back</text><text class="typed" x="18" y="110" font-size="23" fill="#1a1413" >$240.00</text></g>
 <g transform="rotate(-4 260 320)">
 <path d="M44 44h470v640H44z" fill="#a31c12"/><path d="M30 28h470v640H30z" fill="#fff"/>
 <path d="M30 28h470v50H30z" fill="#fbe4df"/>
@@ -150,33 +193,52 @@ invented, and no clinic uses it yet.</p>
 </div></header>
 
 <main>
-<section class="problem"><div class="in">
-<div class="words"><h2>They say no, and the clock starts</h2>
-<p>You have a limited time to answer. Someone has to look for the proof, see if the case is worth it, and write a letter with no mistakes. When nobody has the time, the money is lost.</p></div>
-</div></section>
+<section class="clock"><div class="in">
+<div><h2>They say no, and the clock starts</h2>
+<div class="say"><p class="on">Say you have 30 days to answer.</p><p>Someone has to look for the proof.</p>
+<p>Someone has to see if the case is worth it.</p><p>Someone has to write a letter with no mistakes.</p>
+<p><b>Nobody had the time. The money is lost.</b></p></div></div>
+<svg viewBox="0 0 560 640" role="img" aria-label="A calendar running out of days, and a payment of $18,500 stamped Lost">
+<path d="M62 42h430v430H62z" fill="#e9b5ac"/><path d="M50 30h430v430H50z" fill="#fff" stroke="#cf2a1e" stroke-width="3"/>
+<text id="under-day" class="sans" x="265" y="400" text-anchor="middle" font-size="300" font-weight="800" style="font-stretch:72%" fill="#1a1413">29</text>
+<g id="page"><path d="M50 30h430v430H50z" fill="#fff" stroke="#cf2a1e" stroke-width="3"/><text id="day" class="sans" x="265" y="400" text-anchor="middle" font-size="300" font-weight="800" style="font-stretch:72%" fill="#1a1413">30</text></g>
+<path d="M50 30h430v84H50z" fill="#cf2a1e"/><text class="sans" x="265" y="88" text-anchor="middle" font-size="42" font-weight="800" fill="#fff">days left</text>
+<path d="M130 14v36M400 14v36" stroke="#1a1413" stroke-width="12" stroke-linecap="round"/>
+<text class="typed" id="money" x="265" y="560" text-anchor="middle" font-size="70" fill="#1a1413">$18,500.00</text>
+<g transform="translate(265 536) rotate(-7)"><g id="lost"><path d="M-150-62h300V62h-300z" fill="#fff" stroke="#cf2a1e" stroke-width="10"/><text class="sans" y="38" text-anchor="middle" font-size="108" font-weight="900" fill="#cf2a1e" textLength="250" lengthAdjust="spacingAndGlyphs">LOST</text></g></g>
+</svg></div></section>
 
-<section class="cases"><div class="in">
-<h2>Is it worth fighting?</h2>
-<div class="say"><p class="on">In California, patients can ask an independent reviewer to look at a refusal. Each square is 25 of those cases.</p>
-<p><b>Red: the reviewer said the insurer was wrong.</b></p>
-<p><b>More than half: 22,445 of 42,749.</b> So asking is often worth it.</p></div>
-<canvas id="cases" role="img" aria-label="1,710 squares, each one 25 decided cases. The plan lost 898 of them."></canvas>
-<p class="under">Every case decided by California's Independent Medical Review, as of the June 2026 data,
-checked in December 2026: 42,749.</p>
+<section class="others"><div class="pinned">
+<div class="beat open" data-bg="ink"><h2>Who does this happen to?</h2></div>
+<div class="beat biz" data-bg="blue"><div class="words"><h3>Online stores</h3><p>A customer asks the bank for the money back.</p><ul><li>The order</li><li>The delivery</li><li>The messages</li></ul></div>
+<svg viewBox="0 0 640 660" aria-hidden="true"><g class="sheet"><g transform="translate(130 60) rotate(2 190 235)"><path d="M10 12h380v470H10z" fill="#000" opacity=".22"/><path d="M0 0h380v470H0z" fill="#fff"/><path d="M0 0h380v60H0z" fill="#fbe4df"/><text class="sans" x="22" y="40" font-size="27" fill="#cf2a1e" font-weight="800">From the bank</text><path d="M0 60h380v72H0z" fill="none" stroke="#cf2a1e" stroke-width="1.5"/><text class="sans" x="22" y="84" font-size="15" fill="#cf2a1e" >Customer says</text><text class="typed" x="22" y="116" font-size="25" fill="#1a1413" >NEVER ARRIVED</text><path d="M0 132h380v72H0z" fill="none" stroke="#cf2a1e" stroke-width="1.5"/><text class="sans" x="22" y="156" font-size="15" fill="#cf2a1e" >Taken back</text><text class="typed" x="22" y="188" font-size="25" fill="#1a1413" >$240.00</text><g transform="translate(190 284) rotate(-9)"><g class="mark"><path d="M-168-46h336v92h-336z" fill="none" stroke="#cf2a1e" stroke-width="8"/><text class="sans" x="0" y="24" font-size="66" fill="#cf2a1e" text-anchor="middle" font-weight="900" textLength="300" lengthAdjust="spacingAndGlyphs">TAKEN BACK</text></g></g></g></g><g class="bit"><g transform="translate(10 446) rotate(-5)"><path d="M10 12h196v170H10z" fill="#000" opacity=".22"/><path d="M0 0h196v170H0z" fill="#fff"/><text class="sans" x="16" y="32" font-size="19" fill="#1a1413" font-weight="800">Order</text><text class="typed" x="16" y="64" font-size="17" fill="#1a1413" >1 lamp</text><text class="typed" x="16" y="90" font-size="17" fill="#1a1413" >Paid $240.00</text><text class="typed" x="16" y="116" font-size="17" fill="#1a1413" >Same address</text><g transform="translate(-2 -2)"><g class="tick"><circle r="20" fill="#1b3fc4" stroke="#fff" stroke-width="3.5"/><path d="M-8 0l6 7L9-7" fill="none" stroke="#fff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></g></g></g></g><g class="bit"><g transform="translate(400 72) rotate(4)"><ellipse cx="96" cy="150" rx="100" ry="12" opacity=".25"/><g transform="translate(8 8) scale(1.12)"><path d="M0 30L60 0h100L100 30z" fill="#e2b684"/><path d="M0 30h100v90H0z" fill="#cc9460"/><path d="M100 30L160 0v88l-60 32z" fill="#a87343"/><path d="M42 30h18v90H42z" fill="#e9cba4"/><path d="M42 30L102 0h18L60 30z" fill="#f3dcbd"/></g><g transform="translate(-2 -2)"><g class="tick"><circle r="20" fill="#1b3fc4" stroke="#fff" stroke-width="3.5"/><path d="M-8 0l6 7L9-7" fill="none" stroke="#fff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></g></g></g></g><g class="bit"><g transform="translate(350 452) rotate(-2)"><path d="M10 12h230v96H88l-34 34V108H10z" opacity=".22"/><path d="M0 0h230v96H78l-34 34V96H0z" fill="#fff"/><text class="typed" x="20" y="40" font-size="20" fill="#1a1413" >It arrived today,</text><text class="typed" x="20" y="68" font-size="20" fill="#1a1413" >thank you!</text><g transform="translate(-2 -2)"><g class="tick"><circle r="20" fill="#1b3fc4" stroke="#fff" stroke-width="3.5"/><path d="M-8 0l6 7L9-7" fill="none" stroke="#fff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></g></g></g></g></svg></div>
+<div class="beat biz" data-bg="deep"><div class="words"><h3>Suppliers of big stores</h3><p>The store pays less than the invoice.</p><ul><li>The purchase order</li><li>The goods</li><li>The signed delivery</li></ul></div>
+<svg viewBox="0 0 640 660" aria-hidden="true"><g class="sheet"><g transform="translate(130 60) rotate(2 190 235)"><path d="M10 12h380v470H10z" fill="#000" opacity=".22"/><path d="M0 0h380v470H0z" fill="#fff"/><path d="M0 0h380v60H0z" fill="#fbe4df"/><text class="sans" x="22" y="40" font-size="27" fill="#cf2a1e" font-weight="800">From the store</text><path d="M0 60h380v72H0z" fill="none" stroke="#cf2a1e" stroke-width="1.5"/><text class="sans" x="22" y="84" font-size="15" fill="#cf2a1e" >Invoice</text><text class="typed" x="22" y="116" font-size="25" fill="#1a1413" >$12,400.00</text><path d="M0 132h380v72H0z" fill="none" stroke="#cf2a1e" stroke-width="1.5"/><text class="sans" x="22" y="156" font-size="15" fill="#cf2a1e" >Paid</text><text class="typed" x="22" y="188" font-size="25" fill="#1a1413" >$9,850.00</text><g transform="translate(190 284) rotate(-9)"><g class="mark"><path d="M-168-46h336v92h-336z" fill="none" stroke="#cf2a1e" stroke-width="8"/><text class="sans" x="0" y="24" font-size="66" fill="#cf2a1e" text-anchor="middle" font-weight="900" textLength="300" lengthAdjust="spacingAndGlyphs">SHORT PAID</text></g></g></g></g><g class="bit"><g transform="translate(6 456) rotate(-5)"><path d="M10 12h206v130H10z" fill="#000" opacity=".22"/><path d="M0 0h206v130H0z" fill="#fff"/><text class="sans" x="16" y="32" font-size="19" fill="#1a1413" font-weight="800">Purchase order</text><text class="typed" x="16" y="64" font-size="17" fill="#1a1413" >48 cases</text><text class="typed" x="16" y="90" font-size="17" fill="#1a1413" >$12,400.00</text><g transform="translate(-2 -2)"><g class="tick"><circle r="20" fill="#1b3fc4" stroke="#fff" stroke-width="3.5"/><path d="M-8 0l6 7L9-7" fill="none" stroke="#fff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></g></g></g></g><g class="bit"><g transform="translate(404 50) rotate(4)"><ellipse cx="110" cy="196" rx="116" ry="12" opacity=".25"/><g transform="translate(100 92) scale(0.62)"><path d="M0 30L60 0h100L100 30z" fill="#e2b684"/><path d="M0 30h100v90H0z" fill="#cc9460"/><path d="M100 30L160 0v88l-60 32z" fill="#a87343"/><path d="M42 30h18v90H42z" fill="#e9cba4"/><path d="M42 30L102 0h18L60 30z" fill="#f3dcbd"/></g><g transform="translate(20 92) scale(0.62)"><path d="M0 30L60 0h100L100 30z" fill="#e2b684"/><path d="M0 30h100v90H0z" fill="#cc9460"/><path d="M100 30L160 0v88l-60 32z" fill="#a87343"/><path d="M42 30h18v90H42z" fill="#e9cba4"/><path d="M42 30L102 0h18L60 30z" fill="#f3dcbd"/></g><g transform="translate(62 24) scale(0.62)"><path d="M0 30L60 0h100L100 30z" fill="#e2b684"/><path d="M0 30h100v90H0z" fill="#cc9460"/><path d="M100 30L160 0v88l-60 32z" fill="#a87343"/><path d="M42 30h18v90H42z" fill="#e9cba4"/><path d="M42 30L102 0h18L60 30z" fill="#f3dcbd"/></g><path d="M6 168h204v12H6zM18 180h22v14H18zM96 180h22v14H96zM176 180h22v14h-22z" fill="#8a6138"/><g transform="translate(-2 -2)"><g class="tick"><circle r="20" fill="#1b3fc4" stroke="#fff" stroke-width="3.5"/><path d="M-8 0l6 7L9-7" fill="none" stroke="#fff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></g></g></g></g><g class="bit"><g transform="translate(380 412) rotate(-2)"><path d="M10 12h206v186H10z" fill="#000" opacity=".22"/><path d="M0 0h206v186H0z" fill="#fff"/><text class="sans" x="16" y="32" font-size="19" fill="#1a1413" font-weight="800">Delivery</text><text class="typed" x="16" y="64" font-size="17" fill="#1a1413" >48 cases</text><path class="pen" stroke-width="4" transform="translate(22 92)" d="M0 52c12-32 26-44 30-34 5 13-24 46-12 44 14-3 22-32 32-32 8 0-6 24 4 24 11 0 15-22 25-22 8 0-4 20 6 20 12 0 19-38 32-48 8-6 8 6 0 17-10 15-17 31-5 31"/><path d="M16 162h170" stroke="#1a1413"/><g transform="translate(-2 -2)"><g class="tick"><circle r="20" fill="#1b3fc4" stroke="#fff" stroke-width="3.5"/><path d="M-8 0l6 7L9-7" fill="none" stroke="#fff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></g></g></g></g></svg></div>
+<div class="beat biz" data-bg="ink"><div class="words"><h3>Shippers and freight</h3><p>The carrier will not pay for broken goods.</p><ul><li>The shipping papers</li><li>The photos</li><li>The receipt</li></ul></div>
+<svg viewBox="0 0 640 660" aria-hidden="true"><g class="sheet"><g transform="translate(130 60) rotate(2 190 235)"><path d="M10 12h380v470H10z" fill="#000" opacity=".22"/><path d="M0 0h380v470H0z" fill="#fff"/><path d="M0 0h380v60H0z" fill="#fbe4df"/><text class="sans" x="22" y="40" font-size="27" fill="#cf2a1e" font-weight="800">From the carrier</text><path d="M0 60h380v72H0z" fill="none" stroke="#cf2a1e" stroke-width="1.5"/><text class="sans" x="22" y="84" font-size="15" fill="#cf2a1e" >Goods</text><text class="typed" x="22" y="116" font-size="25" fill="#1a1413" >6 MACHINES</text><path d="M0 132h380v72H0z" fill="none" stroke="#cf2a1e" stroke-width="1.5"/><text class="sans" x="22" y="156" font-size="15" fill="#cf2a1e" >Claimed</text><text class="typed" x="22" y="188" font-size="25" fill="#1a1413" >$6,300.00</text><g transform="translate(190 284) rotate(-9)"><g class="mark"><path d="M-168-46h336v92h-336z" fill="none" stroke="#cf2a1e" stroke-width="8"/><text class="sans" x="0" y="24" font-size="66" fill="#cf2a1e" text-anchor="middle" font-weight="900" textLength="300" lengthAdjust="spacingAndGlyphs">REFUSED</text></g></g></g></g><g class="bit"><g transform="translate(6 456) rotate(-5)"><path d="M10 12h206v170H10z" fill="#000" opacity=".22"/><path d="M0 0h206v170H0z" fill="#fff"/><text class="sans" x="16" y="32" font-size="19" fill="#1a1413" font-weight="800">Shipping papers</text><text class="typed" x="16" y="64" font-size="17" fill="#1a1413" >6 machines</text><text class="typed" x="16" y="90" font-size="17" fill="#1a1413" >Left in good</text><text class="typed" x="16" y="116" font-size="17" fill="#1a1413" >condition</text><g transform="translate(-2 -2)"><g class="tick"><circle r="20" fill="#1b3fc4" stroke="#fff" stroke-width="3.5"/><path d="M-8 0l6 7L9-7" fill="none" stroke="#fff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></g></g></g></g><g class="bit"><g transform="translate(416 40) rotate(4)"><path d="M10 12h204v214H10z" fill="#000" opacity=".22"/><path d="M0 0h204v214H0z" fill="#fff"/><g transform="translate(12 12)"><path d="M0 0h180v156H0z" fill="#b9c4cb"/><path d="M0 118h180v38H0z" fill="#8f9aa1"/><path d="M30 62l22-20 34 14 30-22 34 16-10 24z" fill="#e2b684"/><path d="M30 62l28 14 22-8 26 14 34-18v66H36z" fill="#cc9460"/><path d="M58 76l10 26-14 18 16 10M106 82l-8 22 12 14" fill="none" stroke="#7d5229" stroke-width="4"/></g><text class="typed" x="14" y="196" font-size="17" fill="#1a1413" >On arrival</text><g transform="translate(-2 -2)"><g class="tick"><circle r="20" fill="#1b3fc4" stroke="#fff" stroke-width="3.5"/><path d="M-8 0l6 7L9-7" fill="none" stroke="#fff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></g></g></g></g><g class="bit"><g transform="translate(400 402) rotate(-2)"><path d="M10 12h170v190l-17-12-17 12-17-12-17 12-17-12-17 12-17-12-17 12-17-12-17 12z" opacity=".22"/><path d="M0 0h170v190l-17-12-17 12-17-12-17 12-17-12-17 12-17-12-17 12-17-12-17 12z" fill="#fff"/><text class="sans" x="16" y="32" font-size="19" fill="#1a1413" font-weight="800">Receipt</text><text class="typed" x="16" y="64" font-size="17" fill="#1a1413" >6 machines</text><text class="typed" x="16" y="92" font-size="17" fill="#1a1413" >TOTAL</text><text class="typed" x="16" y="120" font-size="20" fill="#1a1413" >$6,300.00</text><g transform="translate(-2 -2)"><g class="tick"><circle r="20" fill="#1b3fc4" stroke="#fff" stroke-width="3.5"/><path d="M-8 0l6 7L9-7" fill="none" stroke="#fff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></g></g></g></g></svg></div>
+<div class="beat biz" data-bg="wood"><div class="words"><h3>Roofing and repairs</h3><p>The insurer pays less than the job cost.</p><ul><li>The photos</li><li>The measurements</li><li>The estimate</li></ul></div>
+<svg viewBox="0 0 640 660" aria-hidden="true"><g class="sheet"><g transform="translate(130 60) rotate(2 190 235)"><path d="M10 12h380v470H10z" fill="#000" opacity=".22"/><path d="M0 0h380v470H0z" fill="#fff"/><path d="M0 0h380v60H0z" fill="#fbe4df"/><text class="sans" x="22" y="40" font-size="27" fill="#cf2a1e" font-weight="800">From the insurer</text><path d="M0 60h380v72H0z" fill="none" stroke="#cf2a1e" stroke-width="1.5"/><text class="sans" x="22" y="84" font-size="15" fill="#cf2a1e" >Job</text><text class="typed" x="22" y="116" font-size="25" fill="#1a1413" >NEW ROOF</text><path d="M0 132h380v72H0z" fill="none" stroke="#cf2a1e" stroke-width="1.5"/><text class="sans" x="22" y="156" font-size="15" fill="#cf2a1e" >Paid $14,600 of</text><text class="typed" x="22" y="188" font-size="25" fill="#1a1413" >$21,000.00</text><g transform="translate(190 284) rotate(-9)"><g class="mark"><path d="M-168-46h336v92h-336z" fill="none" stroke="#cf2a1e" stroke-width="8"/><text class="sans" x="0" y="24" font-size="66" fill="#cf2a1e" text-anchor="middle" font-weight="900" textLength="300" lengthAdjust="spacingAndGlyphs">UNDERPAID</text></g></g></g></g><g class="bit"><g transform="translate(2 442) rotate(-5)"><path d="M10 12h204v214H10z" fill="#000" opacity=".22"/><path d="M0 0h204v214H0z" fill="#fff"/><g transform="translate(12 12)"><path d="M0 0h180v156H0z" fill="#a9cfe4"/><path d="M8 120L58 34h84l34 86z" fill="#5d4a47"/><path d="M8 120h168v36H8z" fill="#efe3d0"/><path d="M40 66h114M28 88h134M18 106h152" stroke="#7b6561" stroke-width="3"/><path d="M84 52l34 4 10 26-22 12-30-8z" fill="#1a1413"/><path d="M88 60l26 22M110 62L84 84" stroke="#c39a6b" stroke-width="4"/></g><text class="typed" x="14" y="196" font-size="17" fill="#1a1413" >After the storm</text><g transform="translate(-2 -2)"><g class="tick"><circle r="20" fill="#1b3fc4" stroke="#fff" stroke-width="3.5"/><path d="M-8 0l6 7L9-7" fill="none" stroke="#fff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></g></g></g></g><g class="bit"><g transform="translate(408 64) rotate(4)"><path d="M10 12h214v176H10z" fill="#000" opacity=".22"/><path d="M0 0h214v176H0z" fill="#fff"/><text class="sans" x="16" y="30" font-size="19" fill="#1a1413" font-weight="800">Measurements</text><g fill="none" stroke="#1b3fc4" stroke-width="2.5"><path d="M30 60h150v78H30zM30 60l38 39-38 39M180 60l-38 39 38 39M68 99h74"/><path d="M30 152h150M30 146v12M180 146v12"/></g><text class="typed" x="80" y="170" font-size="15" fill="#1a1413" >48 ft</text><g transform="translate(-2 -2)"><g class="tick"><circle r="20" fill="#1b3fc4" stroke="#fff" stroke-width="3.5"/><path d="M-8 0l6 7L9-7" fill="none" stroke="#fff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></g></g></g></g><g class="bit"><g transform="translate(392 440) rotate(-2)"><path d="M10 12h206v160H10z" fill="#000" opacity=".22"/><path d="M0 0h206v160H0z" fill="#fff"/><text class="sans" x="16" y="32" font-size="19" fill="#1a1413" font-weight="800">Estimate</text><text class="typed" x="16" y="64" font-size="17" fill="#1a1413" >Tiles  $9,200</text><text class="typed" x="16" y="90" font-size="17" fill="#1a1413" >Work  $11,800</text><text class="typed" x="16" y="116" font-size="17" fill="#1a1413" >= $21,000</text><g transform="translate(-2 -2)"><g class="tick"><circle r="20" fill="#1b3fc4" stroke="#fff" stroke-width="3.5"/><path d="M-8 0l6 7L9-7" fill="none" stroke="#fff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></g></g></g></g></svg></div>
+<div class="beat biz clinic" data-bg="red"><div class="words"><h3>Medical clinics</h3><p>The insurer refuses the
+treatment. The hardest one: the proof is a patient's whole history.</p><ul><li>The notes</li><li>The medicines tried</li><li>The dates</li></ul></div>
+<svg viewBox="0 0 640 660" aria-hidden="true"><g class="sheet"><g transform="translate(130 60) rotate(2 190 235)"><path d="M10 12h380v470H10z" fill="#000" opacity=".22"/><path d="M0 0h380v470H0z" fill="#fff"/><path d="M0 0h380v60H0z" fill="#fbe4df"/><text class="sans" x="22" y="40" font-size="27" fill="#cf2a1e" font-weight="800">Claim for payment</text><path d="M0 60h380v72H0z" fill="none" stroke="#cf2a1e" stroke-width="1.5"/><text class="sans" x="22" y="84" font-size="15" fill="#cf2a1e" >Patient</text><text class="typed" x="22" y="116" font-size="25" fill="#1a1413" >DANA INVENTED</text><path d="M0 132h380v72H0z" fill="none" stroke="#cf2a1e" stroke-width="1.5"/><text class="sans" x="22" y="156" font-size="15" fill="#cf2a1e" >Medicine</text><text class="typed" x="22" y="188" font-size="25" fill="#1a1413" >DRUG IOTA</text><path d="M0 204h380v72H0z" fill="none" stroke="#cf2a1e" stroke-width="1.5"/><text class="sans" x="22" y="228" font-size="15" fill="#cf2a1e" >Amount</text><text class="typed" x="22" y="260" font-size="25" fill="#1a1413" >$18,500.00</text><g transform="translate(190 342) rotate(-9)"><g class="mark"><path d="M-168-46h336v92h-336z" fill="none" stroke="#cf2a1e" stroke-width="8"/><text class="sans" x="0" y="24" font-size="66" fill="#cf2a1e" text-anchor="middle" font-weight="900" textLength="300" lengthAdjust="spacingAndGlyphs">DENIED</text></g></g></g></g><g class="bit"><g transform="translate(-14 492) rotate(-5)"><path d="M10 12h196v150H10z" fill="#000" opacity=".22"/><path d="M0 0h196v150H0z" fill="#fff"/><text class="sans" x="16" y="32" font-size="19" fill="#1a1413" font-weight="800">Clinic note</text><text class="typed" x="16" y="64" font-size="17" fill="#1a1413" >Drug Alpha:</text><text class="typed" x="16" y="90" font-size="17" fill="#1a1413" >16 weeks,</text><text class="typed" x="16" y="116" font-size="17" fill="#1a1413" >no relief</text><g transform="translate(-2 -2)"><g class="tick"><circle r="20" fill="#1b3fc4" stroke="#fff" stroke-width="3.5"/><path d="M-8 0l6 7L9-7" fill="none" stroke="#fff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></g></g></g></g><g class="bit"><g transform="translate(424 60) rotate(5)"><g transform="translate(0 0)"><path d="M10 40h80v120H10z" fill="#000" opacity=".2"/><path d="M0 32h80v120H0z" fill="#e8862e"/><path d="M-5 0h90v32H-5z" fill="#fff"/><path d="M6 6v20M20 6v20M34 6v20M48 6v20M62 6v20M76 6v20" stroke="#d8d0cd" stroke-width="3"/><path d="M0 62h80v62H0z" fill="#fff"/><text class="typed" x="8" y="86" font-size="16" fill="#1a1413" >Drug</text><text class="typed" x="8" y="108" font-size="16" fill="#1a1413" >Alpha</text></g><g transform="translate(98 0)"><path d="M10 40h80v120H10z" fill="#000" opacity=".2"/><path d="M0 32h80v120H0z" fill="#e8862e"/><path d="M-5 0h90v32H-5z" fill="#fff"/><path d="M6 6v20M20 6v20M34 6v20M48 6v20M62 6v20M76 6v20" stroke="#d8d0cd" stroke-width="3"/><path d="M0 62h80v62H0z" fill="#fff"/><text class="typed" x="8" y="86" font-size="16" fill="#1a1413" >Drug</text><text class="typed" x="8" y="108" font-size="16" fill="#1a1413" >Beta</text></g><g transform="translate(-2 -2)"><g class="tick"><circle r="20" fill="#1b3fc4" stroke="#fff" stroke-width="3.5"/><path d="M-8 0l6 7L9-7" fill="none" stroke="#fff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></g></g></g></g><g class="bit"><g transform="translate(402 478) rotate(-2)"><path d="M10 12h206v150H10z" fill="#000" opacity=".22"/><path d="M0 0h206v150H0z" fill="#fff"/><path d="M0 0h206v40H0z" fill="#1b3fc4"/><text class="sans" x="16" y="28" font-size="21" fill="#fff" font-weight="800">16 weeks</text><g fill="#fbe4df"><path d="M16 54h16v34h-16z"/><path d="M38 54h16v34h-16z"/><path d="M60 54h16v34h-16z"/><path d="M82 54h16v34h-16z"/><path d="M104 54h16v34h-16z"/><path d="M126 54h16v34h-16z"/><path d="M148 54h16v34h-16z"/><path d="M170 54h16v34h-16z"/><path d="M16 98h16v34h-16z"/><path d="M38 98h16v34h-16z"/><path d="M60 98h16v34h-16z"/><path d="M82 98h16v34h-16z"/><path d="M104 98h16v34h-16z"/><path d="M126 98h16v34h-16z"/><path d="M148 98h16v34h-16z"/><path d="M170 98h16v34h-16z"/></g><path class="pen" stroke-width="4" d="M12 72c60-6 120 6 182 0M12 116c60-6 120 6 182 0"/><g transform="translate(-2 -2)"><g class="tick"><circle r="20" fill="#1b3fc4" stroke="#fff" stroke-width="3.5"/><path d="M-8 0l6 7L9-7" fill="none" stroke="#fff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></g></g></g></g></svg></div>
+<div class="beat close" data-bg="red"><h2>Watch the hardest one get solved</h2>
+<svg viewBox="0 0 1130 390" aria-hidden="true"><g class="mini"><g transform="translate(20 40) rotate(-5 190 235) scale(.52)"><path d="M10 12h380v470H10z" fill="#000" opacity=".22"/><path d="M0 0h380v470H0z" fill="#fff"/><path d="M0 0h380v60H0z" fill="#fbe4df"/><text class="sans" x="22" y="40" font-size="27" fill="#cf2a1e" font-weight="800">From the bank</text><path d="M0 60h380v72H0z" fill="none" stroke="#cf2a1e" stroke-width="1.5"/><text class="sans" x="22" y="84" font-size="15" fill="#cf2a1e" >Customer says</text><text class="typed" x="22" y="116" font-size="25" fill="#1a1413" >NEVER ARRIVED</text><path d="M0 132h380v72H0z" fill="none" stroke="#cf2a1e" stroke-width="1.5"/><text class="sans" x="22" y="156" font-size="15" fill="#cf2a1e" >Taken back</text><text class="typed" x="22" y="188" font-size="25" fill="#1a1413" >$240.00</text><g transform="translate(190 284) rotate(-9)"><g class="mark"><path d="M-168-46h336v92h-336z" fill="none" stroke="#cf2a1e" stroke-width="8"/><text class="sans" x="0" y="24" font-size="66" fill="#cf2a1e" text-anchor="middle" font-weight="900" textLength="300" lengthAdjust="spacingAndGlyphs">TAKEN BACK</text></g></g></g></g><g class="mini"><g transform="translate(242 66) rotate(3 190 235) scale(.52)"><path d="M10 12h380v470H10z" fill="#000" opacity=".22"/><path d="M0 0h380v470H0z" fill="#fff"/><path d="M0 0h380v60H0z" fill="#fbe4df"/><text class="sans" x="22" y="40" font-size="27" fill="#cf2a1e" font-weight="800">From the store</text><path d="M0 60h380v72H0z" fill="none" stroke="#cf2a1e" stroke-width="1.5"/><text class="sans" x="22" y="84" font-size="15" fill="#cf2a1e" >Invoice</text><text class="typed" x="22" y="116" font-size="25" fill="#1a1413" >$12,400.00</text><path d="M0 132h380v72H0z" fill="none" stroke="#cf2a1e" stroke-width="1.5"/><text class="sans" x="22" y="156" font-size="15" fill="#cf2a1e" >Paid</text><text class="typed" x="22" y="188" font-size="25" fill="#1a1413" >$9,850.00</text><g transform="translate(190 284) rotate(-9)"><g class="mark"><path d="M-168-46h336v92h-336z" fill="none" stroke="#cf2a1e" stroke-width="8"/><text class="sans" x="0" y="24" font-size="66" fill="#cf2a1e" text-anchor="middle" font-weight="900" textLength="300" lengthAdjust="spacingAndGlyphs">SHORT PAID</text></g></g></g></g><g class="mini"><g transform="translate(686 66) rotate(-3 190 235) scale(.52)"><path d="M10 12h380v470H10z" fill="#000" opacity=".22"/><path d="M0 0h380v470H0z" fill="#fff"/><path d="M0 0h380v60H0z" fill="#fbe4df"/><text class="sans" x="22" y="40" font-size="27" fill="#cf2a1e" font-weight="800">From the carrier</text><path d="M0 60h380v72H0z" fill="none" stroke="#cf2a1e" stroke-width="1.5"/><text class="sans" x="22" y="84" font-size="15" fill="#cf2a1e" >Goods</text><text class="typed" x="22" y="116" font-size="25" fill="#1a1413" >6 MACHINES</text><path d="M0 132h380v72H0z" fill="none" stroke="#cf2a1e" stroke-width="1.5"/><text class="sans" x="22" y="156" font-size="15" fill="#cf2a1e" >Claimed</text><text class="typed" x="22" y="188" font-size="25" fill="#1a1413" >$6,300.00</text><g transform="translate(190 284) rotate(-9)"><g class="mark"><path d="M-168-46h336v92h-336z" fill="none" stroke="#cf2a1e" stroke-width="8"/><text class="sans" x="0" y="24" font-size="66" fill="#cf2a1e" text-anchor="middle" font-weight="900" textLength="300" lengthAdjust="spacingAndGlyphs">REFUSED</text></g></g></g></g><g class="mini"><g transform="translate(908 40) rotate(5 190 235) scale(.52)"><path d="M10 12h380v470H10z" fill="#000" opacity=".22"/><path d="M0 0h380v470H0z" fill="#fff"/><path d="M0 0h380v60H0z" fill="#fbe4df"/><text class="sans" x="22" y="40" font-size="27" fill="#cf2a1e" font-weight="800">From the insurer</text><path d="M0 60h380v72H0z" fill="none" stroke="#cf2a1e" stroke-width="1.5"/><text class="sans" x="22" y="84" font-size="15" fill="#cf2a1e" >Job</text><text class="typed" x="22" y="116" font-size="25" fill="#1a1413" >NEW ROOF</text><path d="M0 132h380v72H0z" fill="none" stroke="#cf2a1e" stroke-width="1.5"/><text class="sans" x="22" y="156" font-size="15" fill="#cf2a1e" >Paid $14,600 of</text><text class="typed" x="22" y="188" font-size="25" fill="#1a1413" >$21,000.00</text><g transform="translate(190 284) rotate(-9)"><g class="mark"><path d="M-168-46h336v92h-336z" fill="none" stroke="#cf2a1e" stroke-width="8"/><text class="sans" x="0" y="24" font-size="66" fill="#cf2a1e" text-anchor="middle" font-weight="900" textLength="300" lengthAdjust="spacingAndGlyphs">UNDERPAID</text></g></g></g></g><g class="mini chosen"><g transform="translate(464 40) rotate(0 190 235) scale(.52)"><path d="M10 12h380v470H10z" fill="#000" opacity=".22"/><path d="M0 0h380v470H0z" fill="#fff"/><path d="M0 0h380v60H0z" fill="#fbe4df"/><text class="sans" x="22" y="40" font-size="27" fill="#cf2a1e" font-weight="800">Claim for payment</text><path d="M0 60h380v72H0z" fill="none" stroke="#cf2a1e" stroke-width="1.5"/><text class="sans" x="22" y="84" font-size="15" fill="#cf2a1e" >Patient</text><text class="typed" x="22" y="116" font-size="25" fill="#1a1413" >DANA INVENTED</text><path d="M0 132h380v72H0z" fill="none" stroke="#cf2a1e" stroke-width="1.5"/><text class="sans" x="22" y="156" font-size="15" fill="#cf2a1e" >Medicine</text><text class="typed" x="22" y="188" font-size="25" fill="#1a1413" >DRUG IOTA</text><path d="M0 204h380v72H0z" fill="none" stroke="#cf2a1e" stroke-width="1.5"/><text class="sans" x="22" y="228" font-size="15" fill="#cf2a1e" >Amount</text><text class="typed" x="22" y="260" font-size="25" fill="#1a1413" >$18,500.00</text><g transform="translate(190 342) rotate(-9)"><g class="mark"><path d="M-168-46h336v92h-336z" fill="none" stroke="#cf2a1e" stroke-width="8"/><text class="sans" x="0" y="24" font-size="66" fill="#cf2a1e" text-anchor="middle" font-weight="900" textLength="300" lengthAdjust="spacingAndGlyphs">DENIED</text></g></g></g></g></svg>
+<p>This one is built and working. The others are the same problem, and would be built with each business's own
+papers, rules and past cases. Every name and amount here is invented.</p></div>
 </div></section>
 
 <section class="story"><div class="in">
-<h2>Follow one claim</h2>
+<h2>Dana's claim, from no to signed</h2>
 <div class="stage"><svg viewBox="0 0 600 660" role="img" aria-label="The claim, the clinic note, the chance of winning and the letter, changing as you read">
 <g data-on="1 1" class="away first on"><g transform="rotate(-2 300 330)">
-<path d="M74 34h480v610H74z" fill="#e9b5ac"/><path d="M60 20h480v610H60z" fill="#fff"/>
+<path d="M74 34h480v610H74z" fill="#000" opacity=".16"/><path d="M60 20h480v610H60z" fill="#fff"/>
 <g fill="none" stroke="#cf2a1e" stroke-width="1.5"><path d="M80 80h440v520H80zM80 150h440M80 220h440M80 290h440M330 80v70M330 220v70M80 430h440M80 473h440M80 516h440M80 559h440M170 430v170M430 430v170"/></g>
 <g class="sans" fill="#cf2a1e" font-size="14"><text x="80" y="60" font-size="26" font-weight="800">Claim for payment</text><text x="90" y="100">1. Patient</text><text x="340" y="100">2. Claim number</text><text x="90" y="170">3. Diagnosis</text><text x="90" y="240">4. Requested service</text><text x="340" y="240">5. Amount</text></g>
 <g class="typed" fill="#1a1413" font-size="23"><text x="92" y="136">DANA INVENTED</text><text x="342" y="136">DEMO-2001</text><text x="92" y="206">RHEUMATOID ARTHRITIS</text><text x="92" y="276">DRUG IOTA</text><text x="342" y="276">$18,500.00</text></g>
 <g transform="rotate(-8 300 362)"><g class="stamp" fill="none" stroke="#cf2a1e"><path d="M130 310h340v106H130z" stroke-width="9"/><text class="sans" x="300" y="396" text-anchor="middle" fill="#cf2a1e" stroke="none" font-size="92" font-weight="900" textLength="304" lengthAdjust="spacingAndGlyphs">DENIED</text></g></g>
 </g></g>
 <g data-on="2 9" class="drop"><g class="note"><g transform="rotate(1 300 130)">
-<path d="M42 22h540v236H42z" fill="#e9b5ac"/><path d="M30 10h540v236H30z" fill="#fff"/>
+<path d="M42 22h540v236H42z" fill="#000" opacity=".16"/><path d="M30 10h540v236H30z" fill="#fff"/>
 <text class="sans" x="54" y="48" font-size="22" font-weight="800" fill="#1a1413">Clinic note</text>
 <g class="typed" font-size="21" fill="#1a1413"><text x="54" y="88">The patient has rheumatoid arthritis.</text><text x="54" y="128">Drug Alpha was tried for 16 weeks</text><text x="54" y="154">without relief.</text><text x="54" y="194">Drug Beta was tried for 12 weeks and</text><text x="54" y="220">caused liver warnings.</text></g>
 <g class="pen" stroke-width="3.5"><path data-on="4 9" class="draw" pathLength="1" d="M206 96c90-3 190 3 310 0"/><path data-on="5 9" class="draw" pathLength="1" d="M54 136c120-3 260 3 414 0"/><path data-on="5 9" class="draw" pathLength="1" d="M54 162c60-2 120 2 186 0"/><path data-on="6 9" class="draw" pathLength="1" d="M54 202c130-3 280 3 450 0"/><path data-on="6 9" class="draw" pathLength="1" d="M54 228c90-2 180 2 276 0"/></g>
@@ -191,7 +253,7 @@ checked in December 2026: 42,749.</p>
 <g class="sans" font-size="17" fill="#1a1413"><text x="288" y="602" text-anchor="end">a person decides</text><text x="312" y="602">a letter is drafted</text></g>
 </g>
 <g data-on="7 9" class="rise">
-<path d="M42 292h540v360H42z" fill="#e9b5ac"/><path d="M30 280h540v360H30z" fill="#fff"/>
+<path d="M42 292h540v360H42z" fill="#000" opacity=".16"/><path d="M30 280h540v360H30z" fill="#fff"/>
 <g class="sans" fill="#1a1413" font-size="22"><text x="90" y="322" font-size="24" font-weight="800">Appeal of the denial of Drug Iota</text>
 <text x="90" y="374">Drug Alpha was tried for 16 weeks</text><text x="90" y="402" id="word">without relief.</text><text x="90" y="452">Drug Beta was tried for 12 weeks and</text><text x="90" y="480">caused liver warnings.</text></g>
 <g class="pen" stroke-width="3.5"><path data-on="7 9" class="draw" pathLength="1" d="M80 368c-46-20-58-180-32-238"/><path data-on="7 9" class="draw" pathLength="1" d="M80 446c-84-30-92-190-32-250"/></g>
@@ -211,8 +273,14 @@ checked in December 2026: 42,749.</p>
 <div class="step"><h3>The app writes the letter</h3><p>Every sentence quotes the line in the notes behind it. If that quote is not really in the notes, the app rejects it.</p></div>
 <div class="step"><h3>A person signs. Only a person.</h3><p>Someone at the clinic reads the letter, checks the proof and approves it.</p></div>
 <div class="step"><h3>Change one word, and the signature is gone</h3><p>The letter has to be read and approved again, so nothing goes out that nobody read.</p>
-<p class="how">The app never sends anything by itself.</p></div>
 </div>
+</div>
+</div></section>
+
+<section class="signed"><div class="in">
+<h2><span>Found.</span> <span>Written.</span> <span>Signed.</span></h2>
+<svg viewBox="-12 0 236 76" aria-hidden="true"><path pathLength="1" d="M0 52c12-32 26-44 30-34 5 13-24 46-12 44 14-3 22-32 32-32 8 0-6 24 4 24 11 0 15-22 25-22 8 0-4 20 6 20 12 0 19-38 32-48 8-6 8 6 0 17-10 15-17 31-5 31 15 0 32-24 55-22 19 2 6 16 36 5"/></svg>
+<p>By a person at the clinic. The app never sends anything by itself.</p>
 </div></section>
 
 <section class="screens"><div class="in">
@@ -222,16 +290,14 @@ checked in December 2026: 42,749.</p>
 <a href="images/letter.png"><span><img src="images/letter.png" alt="An appeal letter, with the supporting sentence of the record beside each statement"></span></a></div>
 </div></section>
 
-<section class="lines"><div class="in">
-<h2>Not a clinic? The problem is the same</h2>
-<p>Other businesses lose money this way too. This sample is only for clinics; for these, it would have to be adapted.</p>
-<table><thead><tr><th>Who</th><th>What is refused</th><th>The proof</th></tr></thead><tbody>
-<tr><th scope="row">Online stores</th><td>A customer asks the bank for the money back</td><td>The order, the delivery and the messages</td></tr>
-<tr><th scope="row">Suppliers of large retailers</th><td>The store pays less than the invoice</td><td>The purchase order and the signed delivery</td></tr>
-<tr><th scope="row">Shippers and freight brokers</th><td>The carrier will not pay for lost or damaged goods</td><td>The shipping papers, the photos and the receipt</td></tr>
-<tr><th scope="row">Roofing and restoration</th><td>The insurer pays less than the job cost</td><td>The photos, the measurements and the estimate</td></tr>
-</tbody></table>
-<p>Adapting it takes the business's own papers, the rules it has to follow, and past cases, to learn which ones are won.</p>
+<section class="cases"><div class="in">
+<h2>Is it worth answering?</h2>
+<div class="say"><p class="on">In California, patients can ask an independent reviewer to look at a refusal. Each square is 25 of those cases.</p>
+<p><b>Red: the reviewer said the insurer was wrong.</b></p>
+<p><b>More than half: 22,445 of 42,749.</b> So asking is often worth it.</p></div>
+<canvas id="cases" role="img" aria-label="1,710 squares, each one 25 decided cases. The plan lost 898 of them."></canvas>
+<p class="under">Every case decided by California's Independent Medical Review, as of the June 2026 data,
+checked in December 2026: 42,749.</p>
 </div></section>
 
 <section class="measured"><div class="in">
@@ -244,7 +310,10 @@ checked in December 2026: 42,749.</p>
 </div></section>
 </main>
 
-<footer class="end"><div class="in"><h2>Made to order, not off the shelf</h2><div>
+<footer class="end"><div class="in"><div class="call"><h2>Is this happening to you?</h2>
+<p>Reply to my message on Upwork with three things, and I will tell you if it can be solved, and how.</p>
+<ol><li>Who refuses to pay you</li><li>What papers you have to prove it</li><li>How many cases you get in a month</li></ol></div>
+<h3>Made to order, not off the shelf</h3><div>
 <p>This is an example of work made to order, not a product to download. The next one would be built for
 one business: for the programs it already uses, its own rules, and the decisions it wants to keep in
 people's hands.</p>
@@ -283,7 +352,7 @@ privacy agreement with Anthropic.</p></div></div></footer>
   };
   const go = (n) => {
     if (n === now) return;
-    now = n; document.querySelector(".stage").dataset.n = n;
+    now = n; document.querySelector(".story").dataset.n = n;
     for (const p of parts) { const [a, b] = p.dataset.on.split(" "); p.classList.toggle("on", n >= +a && n <= +b); }
     count(chances[n] ?? (n < 3 ? 47 : 85));
     sign();
@@ -295,7 +364,7 @@ privacy agreement with Anthropic.</p></div></div></footer>
     go(n);
   };
   let asked = false;
-  const later = () => { if (!asked) { asked = true; requestAnimationFrame(() => { asked = false; look(); draw(); }); } };
+  const later = () => { if (!asked) { asked = true; requestAnimationFrame(() => { asked = false; look(); draw(); clock(); others(); signing(); }); } };
   addEventListener("scroll", later, { passive: true });
   addEventListener("resize", later);
 
@@ -327,7 +396,97 @@ privacy agreement with Anthropic.</p></div></div></footer>
     }
   }
   new ResizeObserver(draw).observe(canvas);
-  look(); draw();
+
+  // How far a tall section has been scrolled, from 0 to 1.
+  const travel = (el) => { const b = el.getBoundingClientRect(); return b.top > innerHeight || b.bottom < 0 ? null : part(-b.top, 0, b.height - innerHeight); };
+  const put = (el, x, y, turn = 0, size = 1) => { el.style.transform = `translate(${x}px, ${y}px) rotate(${turn}deg) scale(${size})`; };
+  let mx = 0, my = 0;
+
+  const watch = document.querySelector(".clock"), lines = [...watch.querySelectorAll(".say p")];
+  function clock() {
+    if (still) return;
+    const far = travel(watch); if (far === null) return;
+    const gone = part(far, 0.04, 0.8) * 30, n = Math.min(29, Math.floor(gone)), off = gone >= 30 ? 1 : ease(gone - n);
+    $("day").textContent = 30 - n; $("under-day").textContent = 29 - n;
+    $("under-day").setAttribute("fill", n >= 24 ? "#cf2a1e" : "#1a1413"); $("day").setAttribute("fill", n >= 25 ? "#cf2a1e" : "#1a1413");
+    put($("page"), off * 330, off * -120, off * 38); $("page").style.opacity = 1 - part(off, 0.55, 1);
+    const hit = part(far, 0.84, 0.9); $("lost").style.opacity = part(hit, 0, 0.3); $("lost").style.transform = `scale(${2.6 - 1.6 * ease(hit)})`;
+    lines.forEach((p, i) => p.classList.toggle("on", i === (far < 0.16 ? 0 : far < 0.38 ? 1 : far < 0.58 ? 2 : far < 0.8 ? 3 : 4)));
+  }
+
+  const rest = document.querySelector(".others");
+  const beats = [...rest.querySelectorAll(".beat")].map((el) => ({ el, words: el.querySelector(".words"), sheet: el.querySelector(".sheet"),
+    mark: el.querySelector(".sheet .mark"), bits: [...el.querySelectorAll(".bit")], ticks: [...el.querySelectorAll(".tick")],
+    asked: [...el.querySelectorAll("li")], minis: [...el.querySelectorAll(".mini")] }));
+  const from = [[-520, 260, -50], [560, -340, 60], [420, 480, -45]];
+  function others() {
+    if (still) return;
+    const far = travel(rest); if (far === null) return;
+    const at = Math.min(beats.length - 0.001, far * beats.length), now = Math.floor(at);
+    rest.dataset.bg = beats[now].el.dataset.bg;
+    beats.forEach((b, i) => {
+      b.el.style.visibility = i === now ? "visible" : "hidden";
+      if (i !== now) return;
+      const k = at - i, last = i === beats.length - 1, out = last ? 0 : ease(part(k, 0.88, 1));
+      if (!b.sheet) {
+        const come = i === 0 ? 1 : ease(part(k, 0, 0.2));
+        b.el.style.transform = `translateY(${(1 - come) * 40 - out * 60}vh)`; b.el.style.opacity = come * (1 - out);
+        // the words leave so that the claim can fill the screen, as the story's first step finds it
+        const alone = b.minis.length ? 1 - part(k, 0.6, 0.72) : 1, lift = innerWidth > 896 ? -110 : -160;
+        for (const w of b.el.querySelectorAll("h2, p")) w.style.opacity = alone;
+        b.minis.forEach((g, j) => {
+          // the four others come in, leave to the sides, and the clinic's claim takes the table
+          const q = ease(part(k, 0.12 + j * 0.05, 0.3 + j * 0.05)), go = ease(part(k, 0.58, 0.9)), mine = g.classList.contains("chosen"), side = j < 2 ? -1 : 1;
+          put(g, mx * 6 + (mine ? 0 : side * go * 1300), (1 - q) * 700 + (mine ? go * lift : -go * 260), (1 - q) * 20 + (mine ? 0 : side * go * 50), mine ? 1 + go * 1.7 : 1);
+          g.style.opacity = part(q, 0, 0.2);
+        });
+        return;
+      }
+      const come = ease(part(k, 0, 0.18));
+      b.words.style.opacity = part(k, 0.02, 0.14) * (1 - out); b.words.style.transform = `translateY(${(1 - come) * 90 - out * 90}px)`;
+      put(b.sheet, (1 - come) * 760 - out * 900 + mx * 5, my * 4, (1 - come) * 14 - out * 12);
+      const big = b.el.classList.contains("clinic"), shock = part(k, 0.26, 0.4);
+      b.el.style.transform = big && shock > 0 && shock < 1 ? `translate(${Math.sin(shock * 40) * 22 * (1 - shock)}px, ${Math.cos(shock * 34) * 14 * (1 - shock)}px)` : "";
+      const hit = part(k, 0.2, 0.28); b.mark.style.opacity = part(hit, 0, 0.3); b.mark.style.transform = `scale(${(big ? 7 : 2.8) - (big ? 5.85 : 1.8) * ease(hit)})`;
+      b.bits.forEach((g, j) => {
+        const q = ease(part(k, 0.32 + j * 0.15, 0.48 + j * 0.15)), [x, y, r] = from[j], deep = 12 + j * 9;
+        put(g, (1 - q) * x - out * (1000 + j * 120) + mx * deep, (1 - q) * y + my * deep, (1 - q) * r); g.style.opacity = part(q, 0, 0.15);
+        b.ticks[j].style.transform = `scale(${ease(part(k, 0.46 + j * 0.15, 0.51 + j * 0.15))})`;
+        b.asked[j].style.opacity = 0.35 + 0.65 * part(k, 0.44 + j * 0.15, 0.5 + j * 0.15);
+      });
+    });
+  }
+  const end = document.querySelector(".signed"), stroke = end.querySelector("path"), said = [...end.querySelectorAll("span")];
+  function signing() {
+    if (still) return;
+    const far = travel(end); if (far === null) return;
+    said.forEach((s, i) => { s.style.opacity = 0.18 + 0.82 * part(far, i * 0.16, i * 0.16 + 0.1); });
+    stroke.style.strokeDashoffset = 1 - part(far, 0.34, 0.86);
+  }
+  if (!still) {
+    root.classList.add("pin");
+    addEventListener("pointermove", (e) => {
+      if (e.pointerType !== "mouse") return;
+      mx = (e.clientX / innerWidth) * 2 - 1; my = (e.clientY / innerHeight) * 2 - 1;
+      root.style.setProperty("--mx", mx.toFixed(3)); root.style.setProperty("--my", my.toFixed(3)); later();
+    }, { passive: true });
+  }
+
+  // The results count up the first time they are seen.
+  const figures = [...document.querySelectorAll(".figures .big")];
+  if (!still) new IntersectionObserver((seen, eye) => {
+    if (!seen.some((s) => s.isIntersecting)) return;
+    eye.disconnect();
+    const ends = figures.map((f) => parseInt(f.textContent, 10)), units = figures.map((f) => f.textContent.replace(/[0-9]/g, "")), start = performance.now();
+    const tick = (now) => {
+      const k = Math.min(1, Math.max(0, (now - start) / 1300));
+      figures.forEach((f, i) => { f.textContent = Math.round(ends[i] * (1 - (1 - k) ** 3)) + units[i]; });
+      if (k < 1) requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  }, { threshold: 0.4 }).observe(document.querySelector(".figures"));
+
+  look(); draw(); clock(); others(); signing();
 }
 </script>
 </body></html>

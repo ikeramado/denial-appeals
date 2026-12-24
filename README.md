@@ -266,3 +266,9 @@ uv sync
 uv run ruff check .
 uv run pytest
 ```
+
+## License
+
+[PolyForm Noncommercial 1.0.0](LICENSE.md): read it, try it and change it for any noncommercial
+purpose. Using it in a business needs a separate agreement with the author. The fonts keep their own
+license, the SIL Open Font License, in the files beside them.
