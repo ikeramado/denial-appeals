@@ -271,4 +271,5 @@ uv run pytest
 
 [PolyForm Noncommercial 1.0.0](LICENSE.md): read it, try it and change it for any noncommercial
 purpose. Using it in a business needs a separate agreement with the author. The fonts keep their own
-license, the SIL Open Font License, in the files beside them.
+license, the SIL Open Font License, in the files beside them. The page's 3D library, three.js, keeps its MIT license, in
+`docs/three-LICENSE`.
