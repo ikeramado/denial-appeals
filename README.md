@@ -7,7 +7,8 @@ an answer before the deadline. This app does the gathering and the writing, and 
 
 ![The work queue, grouped by how soon each appeal is due](docs/images/queue.png)
 
-This is a working sample, built for one of the harder cases: medical claims that a health plan
+This is a working sample of a system built to order, not a product. It was built for one of the
+harder cases: medical claims that a health plan
 refuses to pay. The patients, amounts and costs in the pictures are invented. It is not in use at a
 clinic.
 
